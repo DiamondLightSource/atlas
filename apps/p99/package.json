@@ -19,6 +19,7 @@
     "@atlas/auth": "workspace:*",
     "@atlas/blueapi": "workspace:*",
     "@atlas/blueapi-query": "workspace:*",
+    "@atlas/instrument-session": "workspace:*",
     "@atlas/supergraph": "workspace:*",
     "@diamondlightsource/sci-react-ui": "catalog:",
     "@emotion/react": "catalog:",
