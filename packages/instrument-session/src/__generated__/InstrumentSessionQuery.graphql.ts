@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<5dff2581ece7924613793b9f78265aeb>>
+ * @generated SignedSource<<91314e457936c7278174a56aa963f46d>>
  * @lightSyntaxTransform
  * @nogrep
  */
@@ -62,6 +62,11 @@ v1 = [
                 "eq": "IN_PROGRESS"
               }
             }
+          },
+          {
+            "kind": "Literal",
+            "name": "first",
+            "value": 50
           }
         ],
         "concreteType": "InstrumentSessionConnection",
@@ -99,7 +104,7 @@ v1 = [
             "storageKey": null
           }
         ],
-        "storageKey": "instrumentSessions(filterBy:{\"state\":{\"eq\":\"IN_PROGRESS\"}})"
+        "storageKey": "instrumentSessions(filterBy:{\"state\":{\"eq\":\"IN_PROGRESS\"}},first:50)"
       }
     ],
     "storageKey": null
@@ -123,16 +128,16 @@ return {
     "selections": (v1/*: any*/)
   },
   "params": {
-    "cacheID": "1945deec11f4074111def5152412e3ae",
+    "cacheID": "2539f5ed63fb3404dd0d221453db8a56",
     "id": null,
     "metadata": {},
     "name": "InstrumentSessionQuery",
     "operationKind": "query",
-    "text": "query InstrumentSessionQuery(\n  $instrumentKey: String!\n) {\n  instrumentByKey(key: $instrumentKey) {\n    instrumentSessions(filterBy: {state: {eq: IN_PROGRESS}}) {\n      edges {\n        node {\n          instrumentSessionReference\n        }\n      }\n    }\n  }\n}\n"
+    "text": "query InstrumentSessionQuery(\n  $instrumentKey: String!\n) {\n  instrumentByKey(key: $instrumentKey) {\n    instrumentSessions(filterBy: {state: {eq: IN_PROGRESS}}, first: 50) {\n      edges {\n        node {\n          instrumentSessionReference\n        }\n      }\n    }\n  }\n}\n"
   }
 };
 })();
 
-(node as any).hash = "6a0018996dc6aa614a92c4446328e1b8";
+(node as any).hash = "5c63c733760d896a99f7c03594b17c63";
 
 export default node;
