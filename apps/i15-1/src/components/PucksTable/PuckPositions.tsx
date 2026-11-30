@@ -1,9 +1,10 @@
 import PrecisionManufacturingIcon from '@mui/icons-material/PrecisionManufacturing';
-import { Box } from "@mui/material"
+import { Box, useTheme, useTheme } from "@mui/material"
 import { PuckBase } from './PuckBase';
 
 
 export function PuckPositions() {
+    const theme = useTheme()
     return (
     <Box
         sx={{
@@ -11,7 +12,6 @@ export function PuckPositions() {
             gridTemplateColumns: "repeat(5, 1fr)",
             gridTemplateRows: "repeat(5, 1fr)",
             gap: 2,
-            // backgroundColor: theme.palette.background.paper
         }}
     >
         <PuckBase label="1" color="default" isDisabled row="1" column="1" />
@@ -34,6 +34,6 @@ export function PuckPositions() {
         <PuckBase label="18" color="info" row="5" column="3" />
         <PuckBase label="19" color="info" row="5" column="4" />
         <PuckBase label="20" color="info" row="5" column="5" />
-        <Box sx={{ gridColumn: "4 / 5", gridRow: "1 / 2" }}><PrecisionManufacturingIcon /></Box>
+        <Box sx={{ gridColumn: "4 / 5", gridRow: "1 / 2", backgroundColor: theme.palette.background.paper }} alignContent={"center"}><PrecisionManufacturingIcon fontSize='large'/></Box>
     </Box>)
 }
