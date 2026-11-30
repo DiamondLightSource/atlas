@@ -1,5 +1,6 @@
 import { Box, Stack, Typography } from "@mui/material";
 import { PucksTable } from "../components/PucksTable/PucksTable";
+import { PuckPositions } from "../components/PucksTable/PuckPositions";
 
 function Pucks() {
   return (
@@ -8,6 +9,7 @@ function Pucks() {
         <Typography variant="h4" component="h1" textAlign="center">
           Pucks for instrument i15-1
         </Typography>
+        <PuckPositions />
         <PucksTable />
       </Stack>
     </Box>
