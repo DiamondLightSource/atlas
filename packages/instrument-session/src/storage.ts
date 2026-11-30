@@ -27,6 +27,6 @@ export function resolveSession(
   sessions: string[] | null,
 ): string | null {
   if (!sessions) return null;
-  if (stored && sessions.includes(stored)) return stored;
+  if (stored) return sessions.includes(stored) ? stored : null;
   return sessions.length === 1 ? sessions[0] : null;
 }

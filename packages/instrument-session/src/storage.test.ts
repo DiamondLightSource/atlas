@@ -14,8 +14,11 @@ describe("resolveSession", () => {
   });
 
   it("uses the only available session when nothing valid is stored", () => {
-    expect(resolveSession("cm9-9", ["cm1-1"])).toBe("cm1-1");
     expect(resolveSession(null, ["cm1-1"])).toBe("cm1-1");
+  });
+
+  it("does not silently swap between stale version and single valid session", () => {
+    expect(resolveSession("cm9-9", ["cm1-1"])).toBe(null);
   });
 
   it("does not guess between several sessions", () => {
