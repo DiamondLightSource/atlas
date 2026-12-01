@@ -9,7 +9,7 @@ import { createAxiosWithLoginRedirect } from "@atlas/auth/axios";
 import { authProvider } from "../auth";
 import { summariseRun } from "./runSummary";
 
-// Proxied to p48-tiled's /api/v1 (helm/values.yaml, and vite.config.ts in dev)
+// Proxied to p48-tiled's /api/v1 (helm/values.yaml); mocked in dev (src/mocks)
 const TILED_URL = "/api/data";
 const BEAMLINE = "p48";
 export const PAGE_SIZE = 50;
