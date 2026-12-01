@@ -40,7 +40,7 @@ ui-base:
           uri: https://p48-pollux-proto-jeg.diamond.ac.uk
 
     - id: davidia
-      path: /api/davidia
+      path: /api/davidia/
       rewriteTarget: /
       passHostHeader: false
       ws: true

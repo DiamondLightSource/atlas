@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import { ToastContainer } from "react-toastify";
+import { Button, Stack, Typography } from "@mui/material";
+import { useAuth } from "@atlas/auth";
 // davidia's own layout styles (plot/table containers); the package doesn't import these itself
 import "@diamondlightsource/davidia/index.css";
 
@@ -12,6 +14,25 @@ import {
 } from "@diamondlightsource/davidia";
 
 function ARPESViewer() {
+  const { isAuthenticated, isLoading, login } = useAuth();
+  if (isLoading) return null;
+  if (!isAuthenticated) {
+    return (
+      <Stack spacing={2} alignItems="flex-start" sx={{ p: 2 }}>
+        <Typography>You must log in to use the ARPES viewer.</Typography>
+        <Button
+          variant="contained"
+          onClick={() => login(window.location.pathname)}
+        >
+          Log in
+        </Button>
+      </Stack>
+    );
+  }
+  return <AuthenticatedARPESViewer />;
+}
+
+function AuthenticatedARPESViewer() {
   const [uuid] = useState(() => crypto.randomUUID().slice(-8));
 
   const baseUrl = `${window.location.protocol === "https:" ? "wss:" : "ws:"}//${window.location.host}/api/davidia`;
