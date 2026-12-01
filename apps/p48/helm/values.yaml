@@ -41,7 +41,7 @@ ui-base:
           port: 8888
 
     - id: davidia
-      path: /api/davidia
+      path: /api/davidia/
       rewriteTarget: /
       passHostHeader: false
       ws: true
