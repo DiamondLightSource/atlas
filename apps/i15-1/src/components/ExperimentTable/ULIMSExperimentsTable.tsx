@@ -7,7 +7,7 @@ import {
 import type { TypedDocumentNode } from "@apollo/client";
 import { columns, type ExperimentTableData } from "./columns";
 import { useLocation } from "react-router-dom";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import QueueIcon from "@mui/icons-material/Queue";
 import ErrorIcon from "@mui/icons-material/Error";
 import { useSumbitQueueTasks } from "../../queue/queueService";
@@ -30,6 +30,8 @@ export type ExperimentDefinitionData = {
   time_per_pdf: number;
   focused_beam_size: number;
   list_of_temperatures: number[];
+  ramp_rate: number;
+  settle_time: number;
 };
 
 export type SampleData = {
@@ -47,10 +49,16 @@ const convertNodeToTableData = (
   sampleName: node.sample.name,
   density: node.sample.data.density,
   composition: node.sample.data.composition,
+  capillary: node.sample.data.capillary,
+  packingFraction: node.sample.data.packing_fraction,
   beamEnergy: node.experimentDefinition.data.beam_energy,
   timePerPDF: node.experimentDefinition.data.time_per_pdf,
   beamSize: node.experimentDefinition.data.focused_beam_size,
+  qMax: node.experimentDefinition.data.q_max,
+  frames: node.experimentDefinition.data.frames,
   listOfTemperatures: node.experimentDefinition.data.list_of_temperatures,
+  rampRate: node.experimentDefinition.data.ramp_rate,
+  settleTime: node.experimentDefinition.data.settle_time,
 });
 
 const GET_EXPERIMENTS: TypedDocumentNode<
@@ -61,10 +69,10 @@ const GET_EXPERIMENTS: TypedDocumentNode<
 export function ExperimentList() {
   const location = useLocation();
   const { instrumentSession } = useInstrumentSession();
-  const { mutateAsync: submitTasksAsync } = useSumbitQueueTasks();
+  const submitTasksMutation = useSumbitQueueTasks();
 
   async function submitQueueTasks(selected: ExperimentTableData[]) {
-    await submitTasksAsync({
+    await submitTasksMutation.mutateAsync({
       experiments: selected.map((exp) => ({
         name: exp.experiment.name,
         experiment_definition: exp.experiment
@@ -78,8 +86,15 @@ export function ExperimentList() {
   }
 
   const visit = visitTextToVisit(instrumentSession ?? "cm0-0");
+  const hasVisit = !!visit;
 
-  const { data, loading, error } = useQuery(GET_EXPERIMENTS, {
+  const [paginationError, setPaginationError] = useState<Error>();
+  const {
+    data,
+    loading,
+    error: queryError,
+    fetchMore,
+  } = useQuery(GET_EXPERIMENTS, {
     skip: !visit,
     variables: {
       proposal: visit?.proposalNumber ?? 0,
@@ -87,9 +102,61 @@ export function ExperimentList() {
       first: 50,
     },
     fetchPolicy: "cache-and-network",
+    notifyOnNetworkStatusChange: true,
     context: { pathname: location.pathname },
   });
 
+  useEffect(() => {
+    setPaginationError(undefined);
+  }, [visit?.proposalNumber, visit?.number]);
+
+  const hasNextPage = data?.experiments?.pageInfo?.hasNextPage;
+  const endCursor = data?.experiments?.pageInfo?.endCursor;
+
+  useEffect(() => {
+    if (
+      !hasVisit ||
+      loading ||
+      queryError ||
+      paginationError ||
+      !hasNextPage ||
+      !endCursor
+    ) {
+      return;
+    }
+
+    void fetchMore({
+      variables: { after: endCursor },
+      updateQuery: (previous, { fetchMoreResult }) => {
+        if (!previous.experiments || !fetchMoreResult.experiments) {
+          return previous;
+        }
+
+        return {
+          ...previous,
+          experiments: {
+            ...fetchMoreResult.experiments,
+            edges: [
+              ...previous.experiments.edges,
+              ...fetchMoreResult.experiments.edges,
+            ],
+          },
+        };
+      },
+    }).catch((error: Error) => setPaginationError(error));
+  }, [
+    hasVisit,
+    visit?.proposalNumber,
+    visit?.number,
+    loading,
+    queryError,
+    paginationError,
+    hasNextPage,
+    endCursor,
+    fetchMore,
+  ]);
+
+  const error = queryError ?? paginationError;
   const experiments = data?.experiments?.edges || [];
 
   const typedExperiments = experiments as {
@@ -139,6 +206,17 @@ export function ExperimentList() {
     ...diamondFillParentTableProps,
     enableColumnResizing: true,
     layoutMode: "grid", // Because enabling column resizing automatically makes this default to "grid-no-grow"
+    initialState: {
+      pagination: { pageIndex: 0, pageSize: 25 },
+      columnVisibility: {
+        capillary: false,
+        frames: false,
+        rampRate: false,
+        settleTime: false,
+      },
+    },
+    enableColumnOrdering: true,
+    enableColumnDragging: false,
     enableRowOrdering: false,
     enableRowDragging: false,
     enableRowSelection: (row) => isExperimentQueueable(row.original), // Disables selection of invalid rows from check box
@@ -224,6 +302,9 @@ export function ExperimentList() {
               variant="contained"
               color="primary"
               startIcon={<QueueIcon />}
+              disabled={
+                flatExperiments.length === 0 || submitTasksMutation.isPending
+              }
               onClick={async () => handleClick(selectedCount)}
             >
               Add selected {selectedCount} to queue
@@ -232,7 +313,9 @@ export function ExperimentList() {
             <Button
               variant="contained"
               startIcon={<QueueIcon />}
-              disabled={flatExperiments.length === 0}
+              disabled={
+                flatExperiments.length === 0 || submitTasksMutation.isPending
+              }
               onClick={async () => handleClick(selectedCount)}
             >
               Add all to queue
