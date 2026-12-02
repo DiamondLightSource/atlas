@@ -21,6 +21,15 @@ describe("router", () => {
           {
             sections: [
               expect.objectContaining({
+                name: "Dashboard",
+                path: "dashboard",
+                pages: [
+                  expect.objectContaining({
+                    name: "Dashboard",
+                  }),
+                ],
+              }),
+              expect.objectContaining({
                 name: "Acquisition",
                 path: "acquisition",
                 isProtected: true,
