@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { ToastContainer } from "react-toastify";
 import { Button, Stack, Typography } from "@mui/material";
 import { useAuth } from "@atlas/auth";
@@ -36,17 +36,6 @@ function AuthenticatedARPESViewer() {
   const [uuid] = useState(() => crypto.randomUUID().slice(-8));
 
   const baseUrl = `${window.location.protocol === "https:" ? "wss:" : "ws:"}//${window.location.host}/api/davidia`;
-
-  useEffect(() => {
-    console.info("ARPES Viewer mounted", {
-      uuid,
-      baseUrl,
-    });
-
-    return () => {
-      console.info("ARPES Viewer unmounted", { uuid });
-    };
-  }, [uuid, baseUrl]);
 
   return <ConnectedARPESTab uuid={uuid} baseUrl={baseUrl} />;
 }
@@ -143,15 +132,6 @@ function ConnectedARPESTab({ uuid, baseUrl }: ConnectedTabProps) {
 
     return selection;
   }
-
-  useEffect(() => {
-    console.info("[ARPES] Initialising plots", {
-      uuid,
-      baseUrl,
-      plots,
-      source: srcConfig,
-    });
-  }, [uuid, baseUrl]);
 
   return (
     <BatonContextProvider>
