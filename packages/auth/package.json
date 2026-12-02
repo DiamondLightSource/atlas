@@ -13,17 +13,16 @@
   },
   "devDependencies": {
     "@atlas/vitest-conf": "workspace:*",
+    "@types/react": "catalog:",
     "axios": "^1.20.0",
-    "msw": "^2.14.6"
+    "react": "catalog:",
+    "vitest": "*"
   },
   "peerDependencies": {
-    "msw": ">=2",
-    "axios": ">=1"
+    "axios": ">=1",
+    "react": "catalog:"
   },
   "peerDependenciesMeta": {
-    "msw": {
-      "optional": true
-    },
     "axios": {
       "optional": true
     }

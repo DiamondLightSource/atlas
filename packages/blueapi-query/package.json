@@ -7,18 +7,21 @@
     ".": "./src/index.ts"
   },
   "scripts": {
-    "test": "vitest run",
-    "coverage": "vitest run --coverage"
+    "coverage": "vitest run --coverage",
+    "test": "vitest run"
   },
   "dependencies": {
     "@atlas/blueapi": "workspace:*"
   },
   "devDependencies": {
     "@atlas/vitest-conf": "workspace:*",
+    "@tanstack/react-query": "catalog:",
+    "@types/react": "catalog:",
+    "react": "catalog:",
     "vitest": "*"
   },
   "peerDependencies": {
-    "@atlas/blueapi": "workspace:*",
-    "@tanstack/react-query": "^5.90.21"
+    "@tanstack/react-query": "catalog:",
+    "react": "catalog:"
   }
 }

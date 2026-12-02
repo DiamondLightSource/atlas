@@ -7,18 +7,19 @@
     ".": "./src/index.ts"
   },
   "scripts": {
-    "test": "vitest run",
-    "coverage": "vitest run --coverage"
-  },
-  "devDependencies": {
-    "@atlas/vitest-conf": "workspace:*",
-    "@types/relay-runtime": "^20.1.1",
-    "vitest": "*"
-  },
-  "peerDependencies": {
-    "relay-runtime": "^20.1.1"
+    "coverage": "vitest run --coverage",
+    "test": "vitest run"
   },
   "dependencies": {
     "@atlas/auth": "workspace:*"
+  },
+  "devDependencies": {
+    "@atlas/vitest-conf": "workspace:*",
+    "@types/relay-runtime": "catalog:",
+    "relay-runtime": "catalog:",
+    "vitest": "*"
+  },
+  "peerDependencies": {
+    "relay-runtime": "catalog:"
   }
 }
