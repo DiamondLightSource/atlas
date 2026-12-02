@@ -4,20 +4,14 @@
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
-    "lint": "turbo run lint",
     "format:pkg": "sort-package-json \"apps/*/package.json\" \"packages/*/package.json\"",
+    "lint": "turbo run lint",
     "test": "turbo run test",
     "typecheck": "tsc --noEmit"
-  },
-  "dependencies": {
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.36.0",
     "@turbo/gen": "^2.11.10",
-    "@types/react": "^18.3.1",
-    "@types/react-dom": "^18.3.1",
     "@vitest/coverage-v8": "^4.0.13",
     "eslint": "^9.36.0",
     "glob": "^14.0.6",
