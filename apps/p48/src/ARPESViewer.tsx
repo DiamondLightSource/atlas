@@ -185,7 +185,7 @@ function ConnectedARPESTab({ uuid, baseUrl }: ConnectedTabProps) {
                 ),
               ];
             }}
-            selectionOptions={{ verticalAxis: 1 }}
+            selectionOptions={{ horizontalAxis: 1 }}
           />
         </div>
 
@@ -232,7 +232,7 @@ function ConnectedARPESTab({ uuid, baseUrl }: ConnectedTabProps) {
         <div
           style={{
             display: "grid",
-            gridTemplateRows: "1fr 1fr auto",
+            gridTemplateRows: "1fr 1fr 120px",
             gap: "8px",
             minWidth: 0,
             minHeight: 0,
