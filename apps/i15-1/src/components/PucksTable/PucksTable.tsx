@@ -10,7 +10,7 @@ import {
   Typography,
   type ChipProps,
 } from "@mui/material";
-import { useEffect, useMemo, useState } from "react";
+import { useContext, useEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { diamondTableProps } from "../diamondTableProps";
 import {
@@ -185,7 +185,13 @@ export function PucksTable() {
                     <em>Assign</em>
                   </MenuItem>
                   {positionOptions.map((position) => (
-                    <MenuItem key={position} value={position} disabled={Object.values(selectedPositions).includes(position)}>
+                    <MenuItem
+                      key={position}
+                      value={position}
+                      disabled={Object.values(selectedPositions).includes(
+                        position,
+                      )}
+                    >
                       {position}
                     </MenuItem>
                   ))}
