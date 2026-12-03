@@ -7,16 +7,24 @@
     ".": "./src/index.ts"
   },
   "scripts": {
-    "test": "vitest run",
-    "coverage": "vitest run --coverage"
+    "coverage": "vitest run --coverage",
+    "test": "vitest run"
   },
   "dependencies": {
-    "@diamondlightsource/cs-web-lib": "0.11.3",
-    "@mui/material": "^7.0.0",
     "react-error-boundary": "^6.0.0"
   },
   "devDependencies": {
     "@atlas/vitest-conf": "workspace:*",
-    "vitest": "*"
+    "@diamondlightsource/cs-web-lib": "catalog:",
+    "@mui/material": "catalog:",
+    "@types/react": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "@diamondlightsource/cs-web-lib": "catalog:",
+    "@mui/material": "catalog:",
+    "react": "catalog:"
   }
 }

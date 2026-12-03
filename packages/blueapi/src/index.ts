@@ -3,7 +3,7 @@ import { createDevicesApi } from "./devices";
 import { createPlansApi } from "./plans";
 import { createTasksApi } from "./tasks";
 import { createWorkerApi } from "./worker";
-import type { LoginFn } from "../../auth/src/loginRedirect";
+import type { LoginFn } from "@atlas/auth/axios";
 
 export type { Plan, PlansResponse } from "./plans";
 export type {

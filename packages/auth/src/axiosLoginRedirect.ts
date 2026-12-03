@@ -1,8 +1,8 @@
-import { useMemo } from "react";
 import axios from "axios";
 import type { AxiosInstance, AxiosRequestConfig } from "axios";
-import { useAuth } from "./AuthContext";
 import { guardLoginOnce, type LoginFn } from "./loginRedirect";
+
+export type { LoginFn };
 
 export function createAxiosWithLoginRedirect(
   login: LoginFn,
@@ -29,12 +29,4 @@ export function createAxiosWithLoginRedirect(
   );
 
   return instance;
-}
-
-/** Wired to the current AuthContext */
-export function useAxiosWithLoginRedirect(
-  config?: AxiosRequestConfig,
-): AxiosInstance {
-  const { login } = useAuth();
-  return useMemo(() => createAxiosWithLoginRedirect(login, config), [login]);
 }
