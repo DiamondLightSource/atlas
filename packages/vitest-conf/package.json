@@ -28,6 +28,6 @@
     "jsdom": "^26.1.0"
   },
   "peerDependencies": {
-    "vitest": "*"
+    "vitest": "catalog:"
   }
 }
