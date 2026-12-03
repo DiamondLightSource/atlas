@@ -272,8 +272,6 @@ export function ExperimentList() {
             .filter((row) => isExperimentQueueable(row)); // Filter out the invalid rows
           successMsg = `All tasks (${selectedRows.length}) added to queue`;
         }
-        setOpenSnackbar(true);
-        console.log(`Rows added: ${JSON.stringify(selectedRows)}`);
         try {
           await submitQueueTasks(selectedRows);
           setSeverity("success");
@@ -283,6 +281,8 @@ export function ExperimentList() {
           setSeverity("error");
           setMsg(`Could not submit selected tasks to queue.\n${error}`);
         }
+        setOpenSnackbar(true);
+        console.log(`Rows added: ${JSON.stringify(selectedRows)}`);
       };
 
       return (
