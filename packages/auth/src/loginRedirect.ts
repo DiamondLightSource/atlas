@@ -1,6 +1,3 @@
-import { useMemo } from "react";
-import { useAuth } from "./AuthContext";
-
 export type LoginFn = (returnTo?: string) => void;
 
 /**
@@ -44,12 +41,6 @@ export function createFetchLoginRedirect(
     }
     return res;
   };
-}
-
-/** Same as createFetchWithLoginRedirect, wired to the current AuthContext */
-export function useFetchWithLoginRedirect() {
-  const { login } = useAuth();
-  return useMemo(() => createFetchLoginRedirect(login), [login]);
 }
 
 export { guardLoginOnce };

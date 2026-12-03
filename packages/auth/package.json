@@ -6,6 +6,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./axios": "./src/axiosLoginRedirect.ts",
+    "./fetch": "./src/loginRedirect.ts",
     "./mock": "./src/mock/index.ts"
   },
   "scripts": {
@@ -24,6 +25,9 @@
   },
   "peerDependenciesMeta": {
     "axios": {
+      "optional": true
+    },
+    "react": {
       "optional": true
     }
   }
