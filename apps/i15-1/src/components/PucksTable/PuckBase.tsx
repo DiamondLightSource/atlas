@@ -2,11 +2,15 @@ import { Box, Chip, Stack } from "@mui/material";
 
 type PuckStateColor = "default" | "info" | "success";
 
-type PuckProps = {
-  label: string;
+export type PuckPositionOnTable = {
+  puckPosition: number;
   row: string;
   column: string;
-  color?: PuckStateColor;
+}
+
+type PuckProps = PuckPositionOnTable & {
+  color?: PuckStateColor; // this should be depending on state
+  isMounted?: boolean;
   isDisabled?: boolean;
 };
 
@@ -15,7 +19,7 @@ export function PuckBase(props: PuckProps) {
     <Box sx={{ gridColumn: props.column, gridRow: props.row }}>
       <Stack direction="row" spacing={2}>
         <Chip
-          label={props.label}
+          label={props.puckPosition.toString()}
           disabled={props.isDisabled}
           color={props.color ? props.color : "default"}
           sx={{ width: 50, height: 50, borderRadius: "50%" }}

@@ -10,7 +10,7 @@ import {
   Typography,
   type ChipProps,
 } from "@mui/material";
-import { useContext, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { diamondTableProps } from "../diamondTableProps";
 import {

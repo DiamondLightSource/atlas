@@ -9,8 +9,10 @@ function Pucks() {
         <Typography variant="h4" component="h1" textAlign="center">
           Pucks for instrument i15-1
         </Typography>
-        <PuckPositions />
-        <PucksTable />
+        <Stack direction={"row"} spacing={4}>
+          <PuckPositions />
+          <PucksTable />
+        </Stack>
       </Stack>
     </Box>
   );
