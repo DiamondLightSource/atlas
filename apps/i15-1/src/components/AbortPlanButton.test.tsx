@@ -4,9 +4,10 @@ import { useSetWorkerState } from "@atlas/blueapi-query";
 import type { WorkerState, WorkerStateRequest } from "@atlas/blueapi";
 import type { UseMutationResult } from "@tanstack/react-query";
 
+const mockedHook = vi.mocked(useSetWorkerState);
+vi.mock("@atlas/blueapi-query");
+
 describe("AbortPlanButton", () => {
-  vi.mock("@atlas/blueapi-query");
-  const mockedHook = vi.mocked(useSetWorkerState);
 
   const mutate = vi.fn();
 

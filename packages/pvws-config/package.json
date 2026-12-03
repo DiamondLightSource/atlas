@@ -20,7 +20,7 @@
     "@types/react": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "vitest": "*"
+    "vitest": "catalog:"
   },
   "peerDependencies": {
     "@diamondlightsource/cs-web-lib": "catalog:",

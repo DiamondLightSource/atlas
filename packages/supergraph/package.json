@@ -17,7 +17,7 @@
     "@atlas/vitest-conf": "workspace:*",
     "@types/relay-runtime": "catalog:",
     "relay-runtime": "catalog:",
-    "vitest": "*"
+    "vitest": "catalog:"
   },
   "peerDependencies": {
     "relay-runtime": "catalog:"
