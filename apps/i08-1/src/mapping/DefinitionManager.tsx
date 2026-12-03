@@ -21,12 +21,14 @@ const colours = [
   "#9c5894",
 ];
 
+/** Need to figure out how this would be configured per beamline, or perhaps per mapping stage */
 const defaultScan: MappingScan = {
   region: { fastStart: 0, fastStop: 0.005, slowStart: 0, slowStop: 0.005 },
   path: { xPoints: 10, yPoints: 10 },
-  exposure: 0.1,
+  exposure: 1,
 };
 
+/** Holds context with multiple mapping definitions */
 export function DefinitionManagerProvider({ children }: PropsWithChildren) {
   const [definitions, setDefinitions] = useState<MappingDefinition[]>([]);
   const [selectedId, setSelectedId] = useState<string | undefined>(undefined);

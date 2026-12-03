@@ -14,7 +14,6 @@ describe("AppProviders", () => {
   it("renders app children", () => {
     const queryClient = new QueryClient();
     const blueapi = createApi("/api/test", authProvider.login);
-
     const App = () => <div data-testid="my-app" />;
     render(
       <AppProviders
@@ -26,7 +25,6 @@ describe("AppProviders", () => {
         <App />
       </AppProviders>,
     );
-
     expect(screen.getByTestId("my-app")).toBeInTheDocument();
   });
 });
