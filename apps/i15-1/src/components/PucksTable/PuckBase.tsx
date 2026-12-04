@@ -8,7 +8,8 @@ export type PuckPositionOnTable = {
   column: string;
 }
 
-type PuckProps = PuckPositionOnTable & {
+// COuld add name later for tooltip
+export type PuckProps = PuckPositionOnTable & {
   color?: PuckStateColor; // this should be depending on state
   isMounted?: boolean;
   isDisabled?: boolean;
@@ -20,7 +21,7 @@ export function PuckBase(props: PuckProps) {
       <Stack direction="row" spacing={2}>
         <Chip
           label={props.puckPosition.toString()}
-          disabled={props.isDisabled}
+          disabled={props.isMounted}
           color={props.color ? props.color : "default"}
           sx={{ width: 50, height: 50, borderRadius: "50%" }}
         />

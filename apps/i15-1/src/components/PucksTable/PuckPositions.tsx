@@ -1,9 +1,17 @@
 import PrecisionManufacturingIcon from "@mui/icons-material/PrecisionManufacturing";
 import { Box, useTheme } from "@mui/material";
-import { PuckBase, type PuckPositionOnTable } from "./PuckBase";
+import { PuckBase, type PuckProps } from "./PuckBase";
+import type { TypedDocumentNode } from "@apollo/client";
+import type { GetContainersForInstrumentQuery, GetContainersForInstrumentQueryVariables } from "../../graphql/getContainersForInstrumentQuery.generated";
+import { getContainersForInstrumentQuery } from "../../graphql/getContainersForInstrumentQuery";
+import { useQuery } from "@apollo/client/react";
+import { useLocation } from "react-router-dom";
+import { useEffect, useMemo, useState } from "react";
 
 
-const positions: PuckPositionOnTable[] = [
+// Could probably get the positionOptions from the query but this may
+// be worse to build...
+const positions: PuckProps[] = [
   { puckPosition: 1, row: "1", column: "1"},
   { puckPosition: 2, row: "1", column: "2"},
   { puckPosition: 3, row: "1", column: "3"},
@@ -26,8 +34,70 @@ const positions: PuckPositionOnTable[] = [
   { puckPosition: 20, row: "5", column: "5"},
 ];
 
+// NOTE For now replicate code and see what works, tidy up later
+type PuckMountStatus = "Mounted" | "Unmounted";
+const GET_CONTAINERS: TypedDocumentNode<
+  GetContainersForInstrumentQuery,
+  GetContainersForInstrumentQueryVariables
+> = getContainersForInstrumentQuery;
+
+const INSTRUMENT_KEY = "I15-1";
+const PUCK_CONTAINER_TYPE = "i15-1 puck";
+const ROBOT_TABLE_NAME = "i15-1 robot table";
+
+// Basically Omit<PuckTableData, "id" | "session">
+// And at some point may want session?
+type PuckData = {
+  name: string;
+  parentPosition: number | null;
+  status: PuckMountStatus;
+}
+// Long story short easier thing will be to get tableData
+// one level up and then pass it to both...
+
+
 export function PuckPositions() {
   const theme = useTheme();
+  const location = useLocation();
+
+  const [pucks, setPucks] = useState<PuckProps[]>(positions);
+
+  const { data } = useQuery(GET_CONTAINERS, {
+      variables: {
+        instrumentKeys: [INSTRUMENT_KEY],
+      },
+      fetchPolicy: "cache-and-network",
+      context: { pathname: location.pathname },
+    });
+
+  const tableData = useMemo<PuckData[]>(() => {
+    const edges = data?.containers.edges ?? [];
+
+    return edges
+      .filter((edge) => edge.node.type.name === PUCK_CONTAINER_TYPE)
+      .map((edge) => ({
+        name: edge.node.name,
+        parentPosition: edge.node.positionInParent?.position ?? null,
+        status:
+          edge.node.parent?.name === ROBOT_TABLE_NAME ? "Mounted" : "Unmounted",
+      }));
+  }, [data]);
+  // And then I need something like the logic for setSelectedPositions
+
+  useEffect(() => {
+    setPucks(() => {
+      const updatedPositions: PuckProps[] = positions;
+      for (const row of tableData) {
+        if (row.parentPosition !== null) {
+          console.log(row.parentPosition);
+          updatedPositions.filter((pos) => pos.puckPosition === row.parentPosition).map((pos) => pos.isMounted=true)
+        }
+        // ACHTUNG! Only half works, needs to put isMounted back to false when value changes!!!
+      }
+      return updatedPositions;
+    });
+  }, [tableData])
+
   return (
     <Box
       sx={{
@@ -40,12 +110,13 @@ export function PuckPositions() {
         borderRadius: 2,
       }}
     >
-      {positions.map((position) => (
+      {pucks.map((puck) => (
         <PuckBase
-          puckPosition={position.puckPosition}
+          puckPosition={puck.puckPosition}
           color="info"
-          row={position.row}
-          column={position.column}
+          row={puck.row}
+          column={puck.column}
+          isMounted={puck.isMounted}
         />
       ))}
       <Box
@@ -64,3 +135,4 @@ export function PuckPositions() {
     </Box>
   );
 }
+
