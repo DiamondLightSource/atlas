@@ -1,8 +1,6 @@
-# b21 App
+# `@atlas/b21`
 
-The aim of this app to provide a science facing UI for the b21 vertical slice project.
-
-## Running Locally
+Science UI for b21
 
 To run this locally:
 
