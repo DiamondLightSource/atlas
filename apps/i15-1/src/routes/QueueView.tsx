@@ -1,4 +1,4 @@
-import { Box, Button, Chip, Stack } from "@mui/material";
+import { Box, Button, Chip, IconButton, Stack, Tooltip } from "@mui/material";
 import { useMemo } from "react";
 import {
   MaterialReactTable,
@@ -22,6 +22,8 @@ import { JsonView } from "../components/JsonView";
 import { diamondFillParentTableProps } from "../components/diamondTableProps";
 import { useRowReorder } from "../components/rowReorder/useRowReorder";
 import { QueueEstimatedRuntime } from "../queue/QueueEstimatedRuntime";
+import DeleteIcon from "@mui/icons-material/Delete";
+import RefreshIcon from "@mui/icons-material/Refresh";
 
 interface QueueViewProps {
   displayMode?: "future" | "historic" | "all";
@@ -107,23 +109,43 @@ export function QueueView({
             {
               accessorKey: "cancel",
               header: "",
-              size: 150,
               enableColumnActions: false,
+              enableResizing: false,
+              size: 56,
               Cell: ({ row }) => {
                 const task = row.original;
-                const isDisabled = task.status !== "Queued";
-
-                return (
-                  <Button
-                    variant="contained"
-                    color="error"
-                    size="small"
-                    onClick={() => cancelTaskMutation.mutate([task.id])}
-                    disabled={isDisabled || cancelTaskMutation.isPending}
-                  >
-                    Cancel
-                  </Button>
-                );
+                if (task.status === "Queued")
+                  return (
+                    <Tooltip title={`Cancel task ${task.id}`}>
+                      <IconButton
+                        color="error"
+                        size="small"
+                        onClick={() => cancelTaskMutation.mutate([task.id])}
+                        disabled={cancelTaskMutation.isPending}
+                        aria-label={`Cancel task ${task.id}`}
+                      >
+                        <DeleteIcon fontSize="small" />
+                      </IconButton>
+                    </Tooltip>
+                  );
+                if (task.status === "Complete" || task.status === "Error")
+                  return (
+                    <Tooltip
+                      title={`Re-queue ${task.status === "Error" ? "errored " : "completed "}task`}
+                    >
+                      <IconButton
+                        color={
+                          task.status === "Error" ? "warning" : "secondary"
+                        }
+                        size="small"
+                        onClick={() => cancelTaskMutation.mutate([task.id])}
+                        disabled={cancelTaskMutation.isPending}
+                        aria-label={`Re-queue task ${task.id}`}
+                      >
+                        <RefreshIcon fontSize="small" />
+                      </IconButton>
+                    </Tooltip>
+                  );
               },
             } as MRT_ColumnDef<QueueTableData>,
           ]
