@@ -1,8 +1,7 @@
 import { type SectionGroup, createRouter } from "@atlas/app-shell";
 import { LucideLayoutDashboard } from "lucide-react";
-import { Dashboard } from "./Dashboard";
 import { Console } from "./Console";
-import { ARPESViewer } from "./ARPESViewer";
+import { ARPESExplorePage } from "./ARPESViewer";
 
 const navigation: SectionGroup[] = [
   {
@@ -13,13 +12,9 @@ const navigation: SectionGroup[] = [
         path: "dashboard",
         pages: [
           {
-            name: "Dashboard",
-            element: <Dashboard />,
-          },
-          {
-            name: "ARPES Viewer",
-            path: "arpes",
-            element: <ARPESViewer />,
+            name: "ARPES explore",
+            path: "arpes-explore",
+            element: <ARPESExplorePage />,
           },
         ],
       },

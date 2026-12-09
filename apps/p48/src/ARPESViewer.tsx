@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { ToastContainer } from "react-toastify";
 import { Button, Stack, Typography } from "@mui/material";
 import { useAuth } from "@atlas/auth";
 // davidia's own layout styles (plot/table containers); the package doesn't import these itself
@@ -13,7 +12,25 @@ import {
   type SourceConfig,
 } from "@diamondlightsource/davidia";
 
-function ARPESViewer() {
+// Davidia server runs with DVD_BATON_FREE_PREFIX=explore- (each client then holds its own baton).
+function ARPESExplorePage() {
+  const [uuid] = useState(() => crypto.randomUUID().slice(-8));
+  return (
+    <LoginGate>
+      <ConnectedARPESTab
+        uuid={uuid}
+        baseUrl={davidiaUrl()}
+        plotPrefix={`explore-${uuid}-`}
+      />
+    </LoginGate>
+  );
+}
+
+function davidiaUrl() {
+  return `${window.location.protocol === "https:" ? "wss:" : "ws:"}//${window.location.host}/api/davidia`;
+}
+
+function LoginGate({ children }: { children: React.ReactNode }) {
   const { isAuthenticated, isLoading, login } = useAuth();
   if (isLoading) return null;
   if (!isAuthenticated) {
@@ -29,30 +46,27 @@ function ARPESViewer() {
       </Stack>
     );
   }
-  return <AuthenticatedARPESViewer />;
-}
-
-function AuthenticatedARPESViewer() {
-  const [uuid] = useState(() => crypto.randomUUID().slice(-8));
-
-  const baseUrl = `${window.location.protocol === "https:" ? "wss:" : "ws:"}//${window.location.host}/api/davidia`;
-
-  return <ConnectedARPESTab uuid={uuid} baseUrl={baseUrl} />;
+  return <>{children}</>;
 }
 
 interface ConnectedTabProps {
   uuid: string;
   baseUrl: string;
+  plotPrefix?: string;
 }
 
-function ConnectedARPESTab({ uuid, baseUrl }: ConnectedTabProps) {
+function ConnectedARPESTab({
+  uuid,
+  baseUrl,
+  plotPrefix = "",
+}: ConnectedTabProps) {
   const plots = [
     "plot_0",
     "plot_1",
     "dep_plot_1_vertical",
     "dep_plot_1_horizontal",
     "dep_plot_1_intersection",
-  ];
+  ].map((id) => plotPrefix + id);
 
   const [srcConfig] = useState<SourceConfig>({
     plugin: "NXSImageSourcePlugin",
@@ -253,10 +267,8 @@ function ConnectedARPESTab({ uuid, baseUrl }: ConnectedTabProps) {
           </div>
         </div>
       </div>
-
-      <ToastContainer closeOnClick draggable />
     </BatonContextProvider>
   );
 }
 
-export { ARPESViewer };
+export { ARPESExplorePage };
