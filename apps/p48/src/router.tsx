@@ -7,13 +7,13 @@ const navigation: SectionGroup[] = [
   {
     sections: [
       {
-        name: "Dashboard",
+        name: "ARPES",
         icon: <LucideLayoutDashboard />,
-        path: "dashboard",
+        path: "arpes",
         pages: [
           {
-            name: "ARPES explore",
-            path: "arpes-explore",
+            name: "Explore",
+            path: "explore",
             element: <ARPESExplorePage />,
           },
         ],
