@@ -27,22 +27,15 @@
     "@tanstack/react-query": "catalog:",
     "lucide-react": "^1.60.0",
     "ndarray": "^1.0.19",
-    "react-router-dom": "catalog:"
-  },
-  "devDependencies": {
-    "@atlas/vitest-conf": "workspace:*",
-    "@types/ndarray": "^1.0.14",
-    "@diamondlightsource/sci-react-ui": "catalog:",
-    "@emotion/react": "catalog:",
-    "@emotion/styled": "catalog:",
-    "@mui/material": "catalog:",
-    "@tanstack/react-query": "catalog:",
-    "lucide-react": "^1.60.0",
     "react": "catalog:",
     "react-dom": "catalog:",
     "react-relay": "catalog:",
     "react-router-dom": "catalog:",
-    "relay-runtime": "catalog:",
+    "relay-runtime": "catalog:"
+  },
+  "devDependencies": {
+    "@atlas/vitest-conf": "workspace:*",
+    "@types/ndarray": "^1.0.14",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@types/react-relay": "catalog:",

@@ -237,9 +237,21 @@ importers:
       ndarray:
         specifier: ^1.0.19
         version: 1.1.1
+      react:
+        specifier: 'catalog:'
+        version: 18.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 18.3.1(react@18.3.1)
+      react-relay:
+        specifier: 'catalog:'
+        version: 20.1.1(react@18.3.1)
       react-router-dom:
         specifier: 'catalog:'
         version: 7.18.7(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      relay-runtime:
+        specifier: 'catalog:'
+        version: 20.1.1
     devDependencies:
       '@atlas/vitest-conf':
         specifier: workspace:*
@@ -274,20 +286,8 @@ importers:
       msw:
         specifier: ^3.0.4
         version: 3.0.8(@types/node@25.9.12)(graphql@16.15.0)(typescript@7.0.2)(vite@7.3.8(@types/node@25.9.12)(jiti@2.7.0)(yaml@2.9.1))
-      react:
-        specifier: 'catalog:'
-        version: 18.3.1
-      react-dom:
-        specifier: 'catalog:'
-        version: 18.3.1(react@18.3.1)
-      react-relay:
-        specifier: 'catalog:'
-        version: 20.1.1(react@18.3.1)
       relay-compiler:
         specifier: ^20.1.1
-        version: 20.1.1
-      relay-runtime:
-        specifier: 'catalog:'
         version: 20.1.1
       vite:
         specifier: ^7.3.1
