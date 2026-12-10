@@ -33,9 +33,6 @@ catalogs:
     '@types/react-relay':
       specifier: ^18.2.1
       version: 18.2.1
-    '@types/relay-runtime':
-      specifier: 20.1.1
-      version: 20.1.1
     '@vitest/coverage-v8':
       specifier: 5.1.2
       version: 5.1.2
@@ -57,6 +54,9 @@ catalogs:
     vitest:
       specifier: 5.1.2
       version: 5.1.2
+
+overrides:
+  '@types/relay-runtime': 20.1.1
 
 importers:
 
@@ -214,8 +214,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/supergraph
       '@diamondlightsource/davidia':
-        specifier: ^1.0.4
-        version: 1.1.0(@h5web/lib@16.0.1(@react-three/fiber@8.18.0(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.164.1))(@types/react-dom@18.3.7(@types/react@18.3.32))(@types/react@18.3.32)(@types/three@0.164.1)(immer@11.2.14)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.164.1)(typescript@7.0.2)(use-sync-external-store@1.7.0(react@18.3.1)))(@react-three/drei@9.122.0(@react-three/fiber@8.18.0(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.164.1))(@types/react@18.3.32)(@types/three@0.164.1)(immer@11.2.14)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.164.1)(use-sync-external-store@1.7.0(react@18.3.1)))(@react-three/fiber@8.18.0(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.164.1))(@types/react@18.3.32)(ndarray@1.1.1)(react-dom@18.3.1(react@18.3.1))(react-toastify@11.2.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1)(three@0.164.1)
+        specifier: 1.0.4
+        version: 1.0.4(@h5web/lib@16.0.1(@react-three/fiber@8.18.0(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.164.1))(@types/react-dom@18.3.7(@types/react@18.3.32))(@types/react@18.3.32)(@types/three@0.164.1)(immer@11.2.14)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.164.1)(typescript@7.0.2)(use-sync-external-store@1.7.0(react@18.3.1)))(@react-three/drei@9.122.0(@react-three/fiber@8.18.0(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.164.1))(@types/react@18.3.32)(@types/three@0.164.1)(immer@11.2.14)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.164.1)(use-sync-external-store@1.7.0(react@18.3.1)))(@react-three/fiber@8.18.0(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.164.1))(@types/react@18.3.32)(ndarray@1.1.1)(react-dom@18.3.1(react@18.3.1))(react-toastify@11.2.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1)(three@0.164.1)
       '@diamondlightsource/sci-react-ui':
         specifier: 'catalog:'
         version: 0.8.0(@emotion/react@11.14.0(@types/react@18.3.32)(react@18.3.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@18.3.32)(react@18.3.1))(@types/react@18.3.32)(react@18.3.1))(@jsonforms/core@3.6.0)(@jsonforms/material-renderers@3.6.0(f21514a190110654828ba743233baf20))(@jsonforms/react@3.6.0(@jsonforms/core@3.6.0)(react@18.3.1))(@mui/icons-material@7.3.11(@mui/material@7.3.11(@emotion/react@11.14.0(@types/react@18.3.32)(react@18.3.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@18.3.32)(react@18.3.1))(@types/react@18.3.32)(react@18.3.1))(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.32)(react@18.3.1))(@mui/material@7.3.11(@emotion/react@11.14.0(@types/react@18.3.32)(react@18.3.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@18.3.32)(react@18.3.1))(@types/react@18.3.32)(react@18.3.1))(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-icons@5.7.0(react@18.3.1))(react@18.3.1)
@@ -257,7 +257,7 @@ importers:
         specifier: 'catalog:'
         version: 18.2.1
       '@types/relay-runtime':
-        specifier: 'catalog:'
+        specifier: 20.1.1
         version: 20.1.1
       '@vitejs/plugin-react-swc':
         specifier: ^3.11.0
@@ -572,7 +572,7 @@ importers:
         specifier: 'catalog:'
         version: 18.2.1
       '@types/relay-runtime':
-        specifier: 'catalog:'
+        specifier: 20.1.1
         version: 20.1.1
       '@types/relay-test-utils':
         specifier: ^19.0.0
@@ -726,8 +726,8 @@ importers:
         specifier: ^18.2.1
         version: 18.2.1
       '@types/relay-runtime':
-        specifier: ^19.0.2
-        version: 19.0.3
+        specifier: 20.1.1
+        version: 20.1.1
       '@types/three':
         specifier: ^0.164.0
         version: 0.164.1
@@ -945,7 +945,7 @@ importers:
         specifier: workspace:*
         version: link:../vitest-conf
       '@types/relay-runtime':
-        specifier: 'catalog:'
+        specifier: 20.1.1
         version: 20.1.1
       relay-runtime:
         specifier: 'catalog:'
@@ -1215,6 +1215,18 @@ packages:
       react-redux: ^7.2.9
       react-router: ^7.13.0
       react-toastify: ^11.0.5
+
+  '@diamondlightsource/davidia@1.0.4':
+    resolution: {integrity: sha512-GHlTV698AQPsjwxZ0g9ZcmO6dNgkVx8aePmUlwNmLe8uFditLFfwVwlfcBdNjS8XkfSw9Y2tN4ES9hzdNXkXPA==}
+    peerDependencies:
+      '@h5web/lib': ^13.0.0
+      '@react-three/drei': ^9.111.2
+      '@react-three/fiber': ^8.17.5
+      ndarray: ^1.0.19
+      react: ^18.3.1
+      react-dom: ^18.3.1
+      react-toastify: ^9.1.3
+      three: ^0.167.1
 
   '@diamondlightsource/davidia@1.1.0':
     resolution: {integrity: sha512-v1NVr8h8oH0Y9dz7K30yKTr0WfxCspumu6wIdaIOQgnpotc2ELcSPD6y1+ij+GDe/R70V0JD1TLfhOVl0Ti1bw==}
@@ -2441,6 +2453,21 @@ packages:
   '@popperjs/core@2.11.8':
     resolution: {integrity: sha512-P1st0aksCrn9sGZhp8GMYwBnQsbvAWsZAX44oXNNvLHGqAOcoVxmjZiohstwQ7SqKnbR47akdNi+uleWD8+g6A==}
 
+  '@react-hookz/deep-equal@1.0.4':
+    resolution: {integrity: sha512-N56fTrAPUDz/R423pag+n6TXWbvlBZDtTehaGFjK0InmN+V2OFWLE/WmORhmn6Ce7dlwH5+tQN1LJFw3ngTJVg==}
+    deprecated: PACKAGE IS DEPRECATED AND WILL BE DETED SOON, USE @ver0/deep-equal INSTEAD
+
+  '@react-hookz/web@24.0.4':
+    resolution: {integrity: sha512-DcIM6JiZklDyHF6CRD1FTXzuggAkQ+3Ncq2Wln7Kdih8GV6ZIeN9JfS6ZaQxpQUxan8/4n0J2V/R7nMeiSrb2Q==}
+    engines: {node: '>=18.0.0'}
+    peerDependencies:
+      js-cookie: ^3.0.5
+      react: ^16.8 || ^17 || ^18
+      react-dom: ^16.8 || ^17 || ^18
+    peerDependenciesMeta:
+      js-cookie:
+        optional: true
+
   '@react-hookz/web@25.1.1':
     resolution: {integrity: sha512-o1BA+5Z8PCuAnxF7+2TZI+xGBtzyLw8z/flD8AMeJXILYTM8HkI0g41oM7IW/qjUDKx30HKceQQpCKqFGj+iIw==}
     engines: {node: '>=18.0.0'}
@@ -3051,9 +3078,6 @@ packages:
 
   '@types/react@19.3.3':
     resolution: {integrity: sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==}
-
-  '@types/relay-runtime@19.0.3':
-    resolution: {integrity: sha512-pvpWWQq5e9KeESF8klQaP2igLLhr2bRd3XxVCxNpGElsPQiP6Mejr59RT9/OGY3O3i8jAGGQsshVe0QCQDbxNg==}
 
   '@types/relay-runtime@20.1.1':
     resolution: {integrity: sha512-loM2iJteknnJcsxrynmBVb7pIDkSkJUuCMnAa/oDFcrvaxkDvq8iy0J2UshMdDy14iJJocDblXeAu7c6Q1+Ucw==}
@@ -5052,6 +5076,9 @@ packages:
   meshoptimizer@0.18.1:
     resolution: {integrity: sha512-ZhoIoL7TNV4s5B6+rx5mC//fw8/POGyNxS/DZyCJeiZ12ScLfVwRE/GfsxwiTkMYYD5DmK2/JXnEVXqL4rF+Sw==}
 
+  messagepack@1.1.12:
+    resolution: {integrity: sha512-pNB6K4q4VMLRXdvlGZkTtQhmKFntvLisnOQnL0VhKpZooL8B8Wsv5TXuidIJil0bCH6V172p3+Onfyow0usPYQ==}
+
   micromatch@4.0.8:
     resolution: {integrity: sha512-PXwfBhYu0hBCPw8Dn0E+WDYb7af3dSLVWKi3HGv84IdF4TyFoC0ysxFd0Goxw7nSv4T/PzEJQxsYsEiFCKo2BA==}
     engines: {node: '>=8.6'}
@@ -6760,6 +6787,38 @@ snapshots:
     transitivePeerDependencies:
       - graphql
 
+  '@diamondlightsource/davidia@1.0.4(@h5web/lib@16.0.1(@react-three/fiber@8.18.0(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.164.1))(@types/react-dom@18.3.7(@types/react@18.3.32))(@types/react@18.3.32)(@types/three@0.164.1)(immer@11.2.14)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.164.1)(typescript@7.0.2)(use-sync-external-store@1.7.0(react@18.3.1)))(@react-three/drei@9.122.0(@react-three/fiber@8.18.0(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.164.1))(@types/react@18.3.32)(@types/three@0.164.1)(immer@11.2.14)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.164.1)(use-sync-external-store@1.7.0(react@18.3.1)))(@react-three/fiber@8.18.0(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.164.1))(@types/react@18.3.32)(ndarray@1.1.1)(react-dom@18.3.1(react@18.3.1))(react-toastify@11.2.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1)(three@0.164.1)':
+    dependencies:
+      '@h5web/lib': 16.0.1(@react-three/fiber@8.18.0(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.164.1))(@types/react-dom@18.3.7(@types/react@18.3.32))(@types/react@18.3.32)(@types/three@0.164.1)(immer@11.2.14)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.164.1)(typescript@7.0.2)(use-sync-external-store@1.7.0(react@18.3.1))
+      '@react-hookz/web': 24.0.4(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@react-three/drei': 9.122.0(@react-three/fiber@8.18.0(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.164.1))(@types/react@18.3.32)(@types/three@0.164.1)(immer@11.2.14)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.164.1)(use-sync-external-store@1.7.0(react@18.3.1))
+      '@react-three/fiber': 8.18.0(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.164.1)
+      '@visx/drag': 3.12.0(react@18.3.1)
+      afterframe: 1.0.2
+      buffer: 6.0.3
+      cwise: 1.0.10
+      d3-array: 3.2.5
+      d3-format: 3.1.3
+      d3-scale: 4.0.3
+      messagepack: 1.1.12
+      ndarray: 1.1.1
+      ndarray-concat-rows: 1.0.1
+      ndarray-linspace: 2.0.3
+      react: 18.3.1
+      react-colorful: 5.9.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      react-dom: 18.3.1(react@18.3.1)
+      react-draggable: 4.7.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      react-icons: 5.7.0(react@18.3.1)
+      react-select: 5.10.2(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      react-toastify: 11.2.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      react-use-websocket: 4.13.0
+      three: 0.164.1
+      websocket: 1.0.35
+    transitivePeerDependencies:
+      - '@types/react'
+      - js-cookie
+      - supports-color
+
   '@diamondlightsource/davidia@1.1.0(@h5web/lib@16.0.1(@react-three/fiber@8.18.0(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.164.1))(@types/react-dom@18.3.7(@types/react@18.3.32))(@types/react@18.3.32)(@types/three@0.164.1)(immer@11.2.14)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.164.1)(typescript@7.0.2)(use-sync-external-store@1.7.0(react@18.3.1)))(@react-three/drei@9.122.0(@react-three/fiber@8.18.0(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.164.1))(@types/react@18.3.32)(@types/three@0.164.1)(immer@11.2.14)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.164.1)(use-sync-external-store@1.7.0(react@18.3.1)))(@react-three/fiber@8.18.0(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.164.1))(@types/react@18.3.32)(ndarray@1.1.1)(react-dom@18.3.1(react@18.3.1))(react-toastify@11.2.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1)(three@0.164.1)':
     dependencies:
       '@h5web/lib': 16.0.1(@react-three/fiber@8.18.0(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.164.1))(@types/react-dom@18.3.7(@types/react@18.3.32))(@types/react@18.3.32)(@types/three@0.164.1)(immer@11.2.14)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.164.1)(typescript@7.0.2)(use-sync-external-store@1.7.0(react@18.3.1))
@@ -8242,6 +8301,14 @@ snapshots:
 
   '@popperjs/core@2.11.8': {}
 
+  '@react-hookz/deep-equal@1.0.4': {}
+
+  '@react-hookz/web@24.0.4(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+    dependencies:
+      '@react-hookz/deep-equal': 1.0.4
+      react: 18.3.1
+      react-dom: 18.3.1(react@18.3.1)
+
   '@react-hookz/web@25.1.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
       '@ver0/deep-equal': 1.0.1
@@ -8751,7 +8818,7 @@ snapshots:
   '@types/react-relay@18.2.1':
     dependencies:
       '@types/react': 18.3.32
-      '@types/relay-runtime': 19.0.3
+      '@types/relay-runtime': 20.1.1
 
   '@types/react-slider@1.3.6':
     dependencies:
@@ -8770,15 +8837,13 @@ snapshots:
     dependencies:
       csstype: 3.2.4
 
-  '@types/relay-runtime@19.0.3': {}
-
   '@types/relay-runtime@20.1.1': {}
 
   '@types/relay-test-utils@19.0.0':
     dependencies:
       '@types/react': 18.3.32
       '@types/react-relay': 18.2.1
-      '@types/relay-runtime': 19.0.3
+      '@types/relay-runtime': 20.1.1
 
   '@types/set-cookie-parser@2.4.10':
     dependencies:
@@ -10817,6 +10882,8 @@ snapshots:
       three: 0.164.1
 
   meshoptimizer@0.18.1: {}
+
+  messagepack@1.1.12: {}
 
   micromatch@4.0.8:
     dependencies:

@@ -19,7 +19,7 @@
     "@atlas/blueapi-query": "workspace:*",
     "@atlas/blueapi-ui": "workspace:*",
     "@atlas/supergraph": "workspace:*",
-    "@diamondlightsource/davidia": "^1.0.4",
+    "@diamondlightsource/davidia": "1.0.4",
     "@diamondlightsource/sci-react-ui": "catalog:",
     "@emotion/react": "catalog:",
     "@emotion/styled": "catalog:",
