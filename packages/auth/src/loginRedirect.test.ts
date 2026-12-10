@@ -38,7 +38,7 @@ describe("createFetchWithLoginRedirect", () => {
     const fetchImpl = vi.fn().mockResolvedValue(fakeResponse(401));
     const wrapped = createFetchLoginRedirect(login, fetchImpl);
 
-    expect(wrapped("/api/scans")).resolves.toMatchObject({ status: 401 });
+    await expect(wrapped("/api/scans")).resolves.toMatchObject({ status: 401 });
   });
 
   it("calls login() only once across concurrent 401s", async () => {
