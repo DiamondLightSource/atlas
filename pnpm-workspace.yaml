@@ -9,22 +9,26 @@ catalog:
   "@emotion/styled": ^11.14.1
   "@mui/material": ^7.0.0
   "@tanstack/react-query": ^5.90.21
-  "@types/react": ^18.3.1
+  "@types/react": 18.3.32
   "@types/react-dom": ^18.3.1
   "@types/react-relay": ^18.2.1
   "@types/relay-runtime": 20.1.1
   "@vitest/coverage-v8": 5.1.2
-  react: ^18.3.1
+  babel-plugin-relay: ^20.1.1
+  react: 18.3.1
   react-dom: 18.3.1
-  react-relay: ^20.1.1
+  react-relay: 20.1.1
   react-router-dom: ^7.18.5
-  relay-runtime: ^20.1.1
+  relay-runtime: 20.1.1
   vitest: 5.1.2
-
-overrides:
-  "@types/relay-runtime": "catalog:"
 
 catalogMode: strict
 
 ignoredBuiltDependencies:
   - msw
+
+overrides:
+  "@types/react": "catalog:"
+  "@types/react-dom": "catalog:"
+  "@types/relay-runtime": "catalog:"
+  react-dom: "catalog:"

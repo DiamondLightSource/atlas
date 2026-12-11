@@ -1,0 +1,34 @@
+{
+  "name": "@atlas/instrument-session",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "relay": "relay-compiler"
+  },
+  "dependencies": {
+    "@atlas/auth": "workspace:*",
+    "react": "catalog:"
+  },
+  "devDependencies": {
+    "@atlas/vitest-conf": "workspace:*",
+    "@types/react": "catalog:",
+    "@types/react-relay": "catalog:",
+    "@types/relay-runtime": "catalog:",
+    "@types/relay-test-utils": "^19.0.0",
+    "react-relay": "catalog:",
+    "relay-compiler": "^20.1.1",
+    "relay-runtime": "catalog:",
+    "relay-test-utils": "^21.0.1",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "react-relay": "catalog:",
+    "relay-runtime": "catalog:"
+  }
+}
