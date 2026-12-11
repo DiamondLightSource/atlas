@@ -30,7 +30,7 @@ function Status() {
 
 - `useLatestRun()`: the run that most recently started
 - `useRun(id)`: a recent run by its key
-- `useRunEventsStatus()`: `idle`, `connecting`, `open` or `error` (resubscribing)
+- `useRunEventsConnectionStatus()`: `idle`, `connecting`, `open` or `error` (resubscribing)
 
 The provider connects once a hook first uses it, to `/api/glazed/subscribe` by
 default (`url` to change it), and starts afresh when the session changes. With no

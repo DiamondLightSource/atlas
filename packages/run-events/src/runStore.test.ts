@@ -8,7 +8,7 @@ function fakeSource() {
     sink = null;
   });
   const source: RunEventSource = {
-    connect: vi.fn(s => {
+    connect: vi.fn((s) => {
       sink = s;
       return disconnect;
     }),
@@ -16,11 +16,14 @@ function fakeSource() {
   return {
     source,
     disconnect,
+    /** to drive the source */
     emit: (run: Run) => sink!.run(run),
+    /** simulate a status change */
     status: (s: Parameters<RunEventSink["status"]>[0]) => sink!.status(s),
   };
 }
 
+/** construct a Run event */
 const run = (id: string, state: Run["state"] = "running"): Run => ({
   id,
   state,
@@ -32,13 +35,13 @@ describe("createRunStore", () => {
     const { source, disconnect } = fakeSource();
     const store = createRunStore(source);
 
-    const first = store.subscribe(() => {});
-    const second = store.subscribe(() => {});
+    const unsubscribe1 = store.subscribe(() => {});
+    const unsubscribe2 = store.subscribe(() => {});
     expect(source.connect).toHaveBeenCalledTimes(1);
 
-    first();
+    unsubscribe1();
     expect(disconnect).not.toHaveBeenCalled();
-    second();
+    unsubscribe2();
     expect(disconnect).toHaveBeenCalledTimes(1);
 
     store.subscribe(() => {});
@@ -75,7 +78,7 @@ describe("createRunStore", () => {
     const store = createRunStore(source, { history: 2 });
     store.subscribe(() => {});
 
-    ["a", "b", "c"].forEach(id => emit(run(id)));
+    ["a", "b", "c"].forEach((id) => emit(run(id)));
 
     expect([...store.getSnapshot().runs.keys()]).toEqual(["b", "c"]);
   });

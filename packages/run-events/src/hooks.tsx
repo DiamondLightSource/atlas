@@ -95,6 +95,6 @@ export function useRun(id: string | null | undefined): Run | null {
 }
 
 /** The state of the connection to Glazed */
-export function useRunEventsStatus(): ConnectionStatus {
+export function useRunEventsConnectionStatus(): ConnectionStatus {
   return useRunStoreSnapshot().status;
 }

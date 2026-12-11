@@ -6,7 +6,7 @@ import {
   RunStoreProvider,
   useLatestRun,
   useRun,
-  useRunEventsStatus,
+  useRunEventsConnectionStatus,
 } from "./hooks";
 import { mockGlazedRunEvents } from "./mocks";
 import { createRunStore } from "./runStore";
@@ -15,7 +15,7 @@ import type { RunEventSink } from "./types";
 function setup() {
   let sink: RunEventSink | null = null;
   const store = createRunStore({
-    connect: s => {
+    connect: (s) => {
       sink = s;
       return () => {};
     },
@@ -30,29 +30,38 @@ describe("run event hooks", () => {
   it("follow the latest run through its lifecycle", () => {
     const { wrapper, sink } = setup();
     const { result } = renderHook(() => useLatestRun(), { wrapper });
+
+    // no run yet -> null
     expect(result.current).toBeNull();
 
     act(() =>
       sink().run({
         id: "a",
         state: "running",
-        metadata: { start: { uid: "a" } },
+        metadata: { start: { uid: "a" } }, // a start document
       }),
     );
-    expect(result.current?.state).toBe("running");
+
+    // latest run not null...
+    expect(result.current).not.toBeNull();
+    // ... and 'running'
+    expect(result.current!.state).toBe("running");
 
     act(() =>
       sink().run({
         id: "a",
         state: "finished",
-        metadata: { start: { uid: "a" } },
+        metadata: { start: { uid: "a" } }, // stop document received
       }),
     );
-    expect(result.current?.state).toBe("finished");
+
+    // run is finished
+    expect(result.current!.state).toBe("finished");
   });
 
   it("see a run that started before they mounted", () => {
     const { wrapper, sink } = setup();
+    /* just to set up initial state: */
     renderHook(() => useLatestRun(), { wrapper });
     act(() =>
       sink().run({
@@ -62,6 +71,7 @@ describe("run event hooks", () => {
       }),
     );
 
+    /* the hook under test: useRun rendered after 'a' event registered */
     const { result } = renderHook(() => useRun("a"), { wrapper });
 
     expect(result.current?.state).toBe("running");
@@ -69,7 +79,9 @@ describe("run event hooks", () => {
 
   it("report the connection status", () => {
     const { wrapper, sink } = setup();
-    const { result } = renderHook(() => useRunEventsStatus(), { wrapper });
+    const { result } = renderHook(() => useRunEventsConnectionStatus(), {
+      wrapper,
+    });
 
     act(() => sink().status("open"));
 

@@ -16,13 +16,18 @@ export interface RunStoreSnapshot {
   status: ConnectionStatus;
 }
 
+/**
+ * Unsubscribe the listener whose registration returned this function.
+ */
+type Unsubscribe = () => void;
+
 export interface RunStore {
   /**
    * Registers a listener for changes, connecting to the source for the first
    * one and disconnecting after the last has gone. Returns the unsubscribe
    * function.
    */
-  subscribe(listener: () => void): () => void;
+  subscribe(listener: () => void): Unsubscribe;
   /** The current state; the same object until something changes */
   getSnapshot(): RunStoreSnapshot;
 }
@@ -46,7 +51,7 @@ export function createRunStore(
 
   function update(next: Partial<RunStoreSnapshot>) {
     snapshot = { ...snapshot, ...next };
-    listeners.forEach(listener => listener());
+    listeners.forEach((listener) => listener());
   }
 
   const sink: RunEventSink = {
