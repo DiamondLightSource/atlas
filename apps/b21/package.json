@@ -20,6 +20,7 @@
     "@atlas/blueapi-ui": "workspace:*",
     "@atlas/instrument-session": "workspace:*",
     "@atlas/pvws-config": "workspace:*",
+    "@atlas/supergraph": "workspace:*",
     "@diamondlightsource/cs-web-lib": "catalog:",
     "@diamondlightsource/sci-react-ui": "catalog:",
     "@emotion/react": "catalog:",

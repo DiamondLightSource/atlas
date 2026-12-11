@@ -12,21 +12,23 @@
     "relay": "relay-compiler"
   },
   "dependencies": {
-    "@atlas/auth": "workspace:*"
+    "@atlas/auth": "workspace:*",
+    "react": "catalog:"
   },
   "devDependencies": {
     "@atlas/vitest-conf": "workspace:*",
-    "@types/react-relay": "^18.2.1",
-    "@types/relay-runtime": "^20.1.1",
+    "@types/react": "catalog:",
+    "@types/react-relay": "catalog:",
+    "@types/relay-runtime": "catalog:",
     "@types/relay-test-utils": "^19.0.0",
-    "react-relay": "^20.1.1",
+    "react-relay": "catalog:",
     "relay-compiler": "^20.1.1",
-    "relay-runtime": "^20.1.1",
+    "relay-runtime": "catalog:",
     "relay-test-utils": "^21.0.1",
-    "vitest": "*"
+    "vitest": "catalog:"
   },
   "peerDependencies": {
-    "react-relay": "^20.1.1",
-    "relay-runtime": "^20.1.1"
+    "react-relay": "catalog:",
+    "relay-runtime": "catalog:"
   }
 }

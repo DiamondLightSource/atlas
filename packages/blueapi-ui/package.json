@@ -18,7 +18,9 @@
     "@jsonforms/material-renderers": "3.6.0",
     "@jsonforms/react": "3.6.0",
     "lucide-react": "^1.46.0",
-    "react-error-boundary": "^6.0.0"
+    "react-error-boundary": "^6.0.0",
+    "react-relay": "catalog:",
+    "relay-runtime": "catalog:"
   },
   "devDependencies": {
     "@atlas/vitest-conf": "workspace:*",

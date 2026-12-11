@@ -15,7 +15,9 @@
     "@atlas/instrument-session": "workspace:*",
     "@mui/icons-material": "^7.0.0",
     "re-resizable": "^6.11.2",
-    "react-icons": "^5.3.0"
+    "react-icons": "^5.3.0",
+    "react-relay": "catalog:",
+    "relay-runtime": "catalog:"
   },
   "devDependencies": {
     "@atlas/vitest-conf": "workspace:*",
