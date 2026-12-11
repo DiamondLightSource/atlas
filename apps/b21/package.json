@@ -31,7 +31,9 @@
     "react": "catalog:",
     "react-dom": "catalog:",
     "react-redux": "^7.2.9",
-    "react-router-dom": "catalog:"
+    "react-relay": "catalog:",
+    "react-router-dom": "catalog:",
+    "relay-runtime": "catalog:"
   },
   "devDependencies": {
     "@atlas/vitest-conf": "workspace:*",
