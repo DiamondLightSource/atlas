@@ -31,7 +31,10 @@ export function AppProviders({ theme, children }: Props) {
         >
           <BlueapiProvider api={blueapi}>
             <QueryClientProvider client={queryClient}>
-              <RunEventsProvider instrument="P48" instrumentSession="cm44196-5">
+              <RunEventsProvider
+                instrument="p48"
+                instrumentSession={"cm44196-5"}
+              >
                 {children}
               </RunEventsProvider>
             </QueryClientProvider>
