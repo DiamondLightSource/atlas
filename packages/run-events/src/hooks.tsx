@@ -35,7 +35,7 @@ export function RunEventsProvider({
   url,
   children,
 }: {
-  instrument: string;
+  instrument: string | null;
   /** e.g. cm12345-1; null until one is chosen */
   instrumentSession: string | null;
   /** Glazed's subscription endpoint (default /api/glazed/subscribe) */

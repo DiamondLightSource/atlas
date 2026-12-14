@@ -32,11 +32,12 @@ subscription ${GLAZED_RUN_EVENTS_OPERATION}($node: String!, $start: Int) {
  * place to change when the layout does.
  */
 export function sessionPath(
-  instrument: string,
+  instrument: string | null,
   instrumentSession: string,
 ): string {
   // a session cm12345-1 belongs to proposal cm12345
   const proposal = instrumentSession.replace(/-\d+$/, "");
+  if (instrument === null) return "/";
   return `${instrument}/${proposal}/${instrumentSession}`;
 }
 
