@@ -1,6 +1,6 @@
 import { http, HttpResponse, ws, passthrough } from "msw";
 import plansResponse from "./plans-response.json";
-import { ROBOT_TABLE_NAME } from "../components/PucksTable/PucksTable";
+import { ROBOT_TABLE_NAME } from "../components/PucksTable/puckUtils";
 
 const USE_LOCAL = import.meta.env.VITE_USE_LOCAL === "true";
 

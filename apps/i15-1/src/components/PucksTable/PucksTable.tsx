@@ -33,6 +33,15 @@ import type {
   RemovePuckFromTableMutation,
   RemovePuckFromTableMutationVariables,
 } from "../../graphql/removePuckFromTableMutation.generated";
+import {
+  ADD_PUCK_TO_TABLE,
+  GET_CONTAINERS,
+  INSTRUMENT_KEY,
+  PUCK_CONTAINER_TYPE,
+  REMOVE_PUCK_FROM_TABLE,
+  ROBOT_TABLE_NAME,
+  type PuckMountStatus,
+} from "./puckUtils";
 
 type PuckTableData = {
   id: string;
@@ -42,31 +51,10 @@ type PuckTableData = {
   status: PuckMountStatus;
 };
 
-type PuckMountStatus = "Mounted" | "Unmounted";
-
 const CHIP_COLOR_MAP = {
   Mounted: "success",
   Unmounted: "info",
 } satisfies Record<PuckMountStatus, ChipProps["color"]>;
-
-const GET_CONTAINERS: TypedDocumentNode<
-  GetContainersForInstrumentQuery,
-  GetContainersForInstrumentQueryVariables
-> = getContainersForInstrumentQuery;
-
-const ADD_PUCK_TO_TABLE: TypedDocumentNode<
-  AddPuckToTableMutation,
-  AddPuckToTableMutationVariables
-> = addPuckToTableMutation;
-
-const REMOVE_PUCK_FROM_TABLE: TypedDocumentNode<
-  RemovePuckFromTableMutation,
-  RemovePuckFromTableMutationVariables
-> = removePuckFromTableMutation;
-
-export const ROBOT_TABLE_NAME = "i15-1 robot table";
-const INSTRUMENT_KEY = "I15-1";
-const PUCK_CONTAINER_TYPE = "i15-1 puck";
 
 export function PucksTable() {
   const location = useLocation();
