@@ -3,6 +3,18 @@ import { defineConfig } from "vite";
 const target = "https://p48-pollux-proto-jeg.diamond.ac.uk";
 
 export default defineConfig({
+  resolve: {
+    dedupe: [
+      "react",
+      "react-dom",
+      "@emotion/react",
+      "@mui/material",
+      "react-router-dom",
+      "@tanstack/react-query",
+      "react-relay",
+      "relay-runtime",
+    ],
+  },
   server: {
     proxy: {
       "/api/scripting": {

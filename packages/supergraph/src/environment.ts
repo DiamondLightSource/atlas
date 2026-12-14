@@ -1,4 +1,5 @@
-import { createFetchLoginRedirect, type AuthProvider } from "@atlas/auth";
+import type { AuthProvider } from "@atlas/auth";
+import { createFetchLoginRedirect } from "@atlas/auth/fetch";
 import {
   Environment,
   Network,
@@ -10,7 +11,6 @@ import {
 const HTTP_DEFAULT_ENDPOINT = "/api/supergraph";
 
 function createFetchFunction(authProvider?: AuthProvider): FetchFunction {
-  
   const fetchImpl = authProvider
     ? createFetchLoginRedirect(authProvider.login)
     : fetch;

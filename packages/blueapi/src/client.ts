@@ -1,6 +1,5 @@
-import { createAxiosWithLoginRedirect } from "@atlas/auth/axios";
+import { createAxiosWithLoginRedirect, type LoginFn } from "@atlas/auth/axios";
 import { type AxiosInstance } from "axios";
-import type { LoginFn } from "../../auth/src/loginRedirect";
 
 export function createApiClient(
   baseURL: string,

@@ -1,10 +1,9 @@
-import { render, screen } from "@testing-library/react";
 import type { SubmissionData } from "../../utils/types";
 import { MemoryRouter } from "react-router-dom";
 import { RelayEnvironmentProvider } from "react-relay";
 import { relayEnvironment } from "../../relay";
 import SubmittedMessagesList from "./SubmittedMessagesList";
-import { userEvent } from "@atlas/vitest-conf";
+import { userEvent, render, screen } from "@atlas/vitest-conf";
 
 describe("SubmittedMessagesList", () => {
   const user = userEvent.setup();
