@@ -1,10 +1,18 @@
 import { Box, Typography } from "@mui/material";
-import { HeatmapPlot, type NDT } from "@diamondlightsource/davidia";
-import ndarray from "ndarray";
+import { ImagePlot } from "@diamondlightsource/davidia";
 import { useMemo } from "react";
+import {
+  binEdgesToAxis,
+  DEFAULT_STRIPES,
+  EMPTY_AXIS,
+  emptyNdt,
+  pixelEdges,
+  toRgbNdt,
+  type StripeColours,
+} from "../../utils/rgbImage";
 import type { Sinogram } from "./useTomographyData";
 
-/** Percentiles the colour scale spans, as Tiled's PNGs do */
+/** Percentiles the grey scale spans, black to white, as Tiled's PNGs do */
 const LOW_PERCENTILE = 0.5;
 const HIGH_PERCENTILE = 99.5;
 
@@ -12,11 +20,8 @@ interface Props {
   sinogram: Sinogram | null;
   /** Why the scan can't be shown, in place of the plot */
   error?: string | null;
-}
-
-/** `count + 1` evenly spaced edges from `start`, `step` apart */
-function evenEdges(start: number, step: number, count: number): number[] {
-  return Array.from({ length: count + 1 }, (_, i) => start + i * step);
+  /** Drawn where there is no value, and in place of the plot before any data */
+  stripes?: StripeColours;
 }
 
 /**
@@ -37,26 +42,20 @@ function edgesAround(centres: number[], fallbackStep: number): number[] {
   ];
 }
 
-function toAxis(edges: number[]): NDT {
-  return ndarray(Float64Array.from(edges), [edges.length]) as NDT;
-}
-
 /** The value at `percentile` of sorted `values` */
 function percentile(sorted: Float32Array, percentile: number): number {
   const i = Math.round(((sorted.length - 1) * percentile) / 100);
   return sorted[i];
 }
 
-/** The sinogram as plot values and axes, missing values as NaN */
-function toPlot(sinogram: Sinogram) {
+/** The sinogram as a greyscale image and its axes, missing values as stripes */
+function toPlot(sinogram: Sinogram, stripes: StripeColours) {
   const rows = sinogram.sinogram.length;
   const columns = sinogram.sinogram[0]?.length ?? 0;
-  const values = new Float32Array(rows * columns);
-  sinogram.sinogram.forEach((row, r) =>
-    row.forEach((v, c) => (values[r * columns + c] = v ?? NaN)),
-  );
 
-  const finite = values.filter(Number.isFinite).sort();
+  const finite = Float32Array.from(
+    sinogram.sinogram.flat().filter(v => v !== null && isFinite(v)),
+  ).sort();
   const domain: [number, number] = finite.length
     ? [percentile(finite, LOW_PERCENTILE), percentile(finite, HIGH_PERCENTILE)]
     : [0, 1];
@@ -68,22 +67,28 @@ function toPlot(sinogram: Sinogram) {
     angles.length === rows && angles.every(a => a !== null && isFinite(a));
   const yEdges = byAngle
     ? edgesAround(angles as number[], 1)
-    : evenEdges(0, sinogram.row_binning, rows);
+    : pixelEdges(0, rows * sinogram.row_binning, rows);
 
   return {
-    values: ndarray(values, [rows, columns]) as NDT,
-    domain,
-    xValues: toAxis(evenEdges(0, sinogram.binning, columns)),
-    yValues: toAxis(yEdges),
+    image: toRgbNdt(sinogram.sinogram, "gray", stripes, {
+      cellPixels: 1,
+      domain,
+    }),
+    xValues: binEdgesToAxis(pixelEdges(0, columns * sinogram.binning, columns)),
+    yValues: binEdgesToAxis(yEdges),
     yLabel: byAngle ? "Angle (°)" : "Projection",
   };
 }
 
 /** The live sinogram of one detector row: one row per projection so far */
-export default function SinogramViewer({ sinogram, error }: Props) {
+export default function SinogramViewer({
+  sinogram,
+  error,
+  stripes = DEFAULT_STRIPES,
+}: Props) {
   const plot = useMemo(
-    () => (sinogram?.sinogram.length ? toPlot(sinogram) : null),
-    [sinogram],
+    () => (sinogram?.sinogram.length ? toPlot(sinogram, stripes) : null),
+    [sinogram, stripes],
   );
 
   if (error) {
@@ -104,21 +109,19 @@ export default function SinogramViewer({ sinogram, error }: Props) {
     );
   }
 
-  // nothing yet, or Tiled is still writing the first projections
-  if (!plot) return <Box />;
-
   return (
-    <HeatmapPlot
+    <ImagePlot
       aspect="auto"
       plotConfig={{
-        xValues: plot.xValues,
-        yValues: plot.yValues,
+        // nothing yet, or Tiled is still writing the first projections: empty
+        xValues: plot?.xValues ?? EMPTY_AXIS,
+        yValues: plot?.yValues ?? EMPTY_AXIS,
         xLabel: "Detector column",
-        yLabel: plot.yLabel,
+        yLabel: plot?.yLabel ?? "Angle (°)",
       }}
-      values={plot.values}
-      domain={plot.domain}
+      values={plot?.image ?? emptyNdt(stripes)}
       customToolbarChildren={null}
+      tightAxes
     />
   );
 }

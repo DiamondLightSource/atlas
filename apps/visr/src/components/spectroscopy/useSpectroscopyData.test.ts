@@ -1,15 +1,14 @@
+import { fetchData, toChannels } from "./useSpectroscopyData";
 import {
   binEdgesToAxis,
   cellPixelsFor,
   LINE_SPACING,
-  fetchData,
   orEmptyLike,
   splitEdges,
   DEFAULT_STRIPES,
   stripesOn,
-  toChannels,
   toRgbNdt,
-} from "./useSpectroscopyData";
+} from "../../utils/rgbImage";
 
 /** Every pixel of one cell as [r, g, b] */
 function cell(

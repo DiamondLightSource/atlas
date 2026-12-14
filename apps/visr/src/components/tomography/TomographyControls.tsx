@@ -19,7 +19,7 @@ interface Props {
   volumeShape: [number, number, number];
   /** The sinogram's detector row, null for the middle one */
   sinogramRow: number | null;
-  /** The detector's rows, null until a scan's summary has arrived */
+  /** The detector's rows, from the last scan; null before any scan */
   detectorRows: number | null;
 }
 
@@ -50,29 +50,6 @@ export default function Controls({
         p: 3,
       }}
     >
-      <Typography variant="overline" color="primary">
-        Sinogram
-      </Typography>
-
-      <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
-        <Typography variant="body2" color="primary">
-          Row
-        </Typography>
-        <Slider
-          shiftStep={10}
-          step={1}
-          min={0}
-          max={detectorRows ? detectorRows - 1 : 0}
-          disabled={!detectorRows}
-          valueLabelDisplay="auto"
-          onChange={onSinogramRow}
-          value={
-            sinogramRow ?? (detectorRows ? Math.floor(detectorRows / 2) : 0)
-          }
-          aria-label="Sinogram row"
-        />
-      </Box>
-
       <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
         <Typography variant="body2" color="primary">
           Threshold
@@ -85,6 +62,32 @@ export default function Controls({
           onChange={onThreshold}
           valueLabelDisplay="auto"
           aria-label="Threshold"
+        />
+      </Box>
+
+      <Typography variant="overline" color="primary">
+        Sinogram
+      </Typography>
+
+      <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
+        <Typography variant="body2" color="primary">
+          Row
+        </Typography>
+        <Slider
+          shiftStep={10}
+          step={1}
+          min={0}
+          // before any scan the detector's size is unknown: centred, disabled
+          max={detectorRows ? detectorRows - 1 : 1}
+          disabled={!detectorRows}
+          // in the others' colour while waiting for a scan, not greyed out
+          sx={{ "&.Mui-disabled": { color: "primary.main" } }}
+          valueLabelDisplay="auto"
+          onChange={onSinogramRow}
+          value={
+            detectorRows ? (sinogramRow ?? Math.floor(detectorRows / 2)) : 0.5
+          }
+          aria-label="Sinogram row"
         />
       </Box>
 

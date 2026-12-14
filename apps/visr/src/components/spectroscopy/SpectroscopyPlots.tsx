@@ -1,22 +1,13 @@
-import { Box, Typography, useColorScheme } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { ImagePlot } from "@diamondlightsource/davidia";
 import { ReactGridLayout, useContainerWidth } from "react-grid-layout";
+import { useLayoutEffect, useMemo, useState, type ComponentProps } from "react";
 import {
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useState,
-  type ComponentProps,
-} from "react";
-import {
-  DEFAULT_STRIPES,
-  stripesOn,
   useSpectroscopyData,
   type DataChannels,
   type PlotKind,
-  type Rgb,
-  type StripeColours,
 } from "./useSpectroscopyData";
+import { useStripesBehind } from "../../hooks/useStripesBehind";
 import { beamWarning } from "./plotKinds";
 import { DataSource } from "./dataSource";
 import ScanStatusLine from "../ScanStatusLine";
@@ -74,47 +65,6 @@ function selectChannels(
     blue: data[mapping.blue],
     composite: data[mapping.composite],
   };
-}
-
-// ---------------------------------------------------------------------------
-// Empty-cell stripes in the colours of the page behind the plots
-// ---------------------------------------------------------------------------
-
-/** The first opaque background colour at or above `element`, if any */
-function backgroundBehind(element: HTMLElement | null): Rgb | null {
-  for (let el = element; el; el = el.parentElement) {
-    const parts = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
-    if (parts && parts.length >= 3 && (parts.length < 4 || +parts[3] > 0)) {
-      return [+parts[0], +parts[1], +parts[2]];
-    }
-  }
-  return null;
-}
-
-/**
- * Stripes matching the background behind `element`, read again when the
- * colour scheme changes (after the browser has applied it)
- */
-function useStripesBehind(
-  element: React.RefObject<HTMLElement | null>,
-): StripeColours {
-  const { mode, systemMode } = useColorScheme();
-  const scheme = mode === "system" ? systemMode : mode;
-  const [background, setBackground] = useState<string | null>(null);
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      const found = backgroundBehind(element.current);
-      if (found) setBackground(found.join(","));
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [element, scheme]);
-  return useMemo(
-    () =>
-      background
-        ? stripesOn(background.split(",").map(Number) as unknown as Rgb)
-        : DEFAULT_STRIPES,
-    [background],
-  );
 }
 
 // ---------------------------------------------------------------------------
@@ -191,7 +141,7 @@ function SpectroscopyPlots({
         plotConfig={{ xValues: data.xValues, yValues: data.yValues }}
         customToolbarChildren={null}
         values={values}
-        //tightAxes //requires Davidia 1.1.0
+        tightAxes
       />
     ) : null;
 

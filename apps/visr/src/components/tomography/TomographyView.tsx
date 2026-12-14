@@ -1,5 +1,5 @@
 import { Box } from "@mui/material";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import TomographyControls from "./TomographyControls";
 import { TomographyForm } from "./TomographyForm";
 import { Plane } from "./plane";
@@ -7,7 +7,7 @@ import ControlsDrawer from "../ControlsDrawer";
 import TomographyPlots from "./TomographyPlots";
 import { useSharedState } from "../../hooks/useSharedState";
 import { useReconstructionVolume } from "./useReconstructionVolume";
-import { useTomographyData } from "./useTomographyData";
+import { clampRow, useTomographyData } from "./useTomographyData";
 
 /** Narrowest a plot cell gets before the page scrolls sideways */
 const MIN_CELL_WIDTH = 200;
@@ -31,8 +31,20 @@ function TomographyView() {
     null,
   );
 
-  const { summary, sinogram, row, status, error } =
-    useTomographyData(sinogramRow);
+  // The last scan's detector rows, so the row slider keeps its range (and
+  // place) from one scan to the next
+  const [detectorRows, setDetectorRows] = useSharedState<number | null>(
+    "tomography:detectorRows",
+    null,
+  );
+  const row = clampRow(sinogramRow, detectorRows);
+
+  const { summary, sinogram, status, error } = useTomographyData(row);
+
+  const frameRows = summary?.frame_shape?.[0];
+  useEffect(() => {
+    if (frameRows) setDetectorRows(frameRows);
+  }, [frameRows, setDetectorRows]);
 
   // -------------------------------------------------------------------------
   // Reconstruction workflow: not triggered yet, as the trigger isn't decided.
@@ -124,7 +136,7 @@ function TomographyView() {
             threshold={threshold}
             volumeShape={volume.volumeShape}
             sinogramRow={row}
-            detectorRows={summary?.frame_shape?.[0] ?? null}
+            detectorRows={detectorRows}
           />,
         ]}
       />

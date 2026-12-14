@@ -7,6 +7,7 @@ import VolumeRenderer from "./VolumeRenderer";
 import { Plane } from "./plane";
 import CamPva from "../CamPva";
 import type { Cell } from "../cell";
+import { useStripesBehind } from "../../hooks/useStripesBehind";
 import ScanStatusLine from "../ScanStatusLine";
 import type { ScanStatus } from "../scanStatus";
 import type { Sinogram, TomographySummary } from "./useTomographyData";
@@ -63,6 +64,9 @@ function TomographyPlots({
   status,
 }: Props) {
   const { width, containerRef, mounted } = useContainerWidth();
+  const stripes = useStripesBehind(
+    containerRef as React.RefObject<HTMLElement | null>,
+  );
 
   // -------------------------------------------------------------------------
   // Grid sizing
@@ -112,7 +116,13 @@ function TomographyPlots({
     {
       key: "sinogram",
       title: "Sinogram",
-      content: <SinogramViewer sinogram={sinogram} error={sinogramError} />,
+      content: (
+        <SinogramViewer
+          sinogram={sinogram}
+          error={sinogramError}
+          stripes={stripes}
+        />
+      ),
     },
     {
       key: "reconstruction",

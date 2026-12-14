@@ -111,9 +111,9 @@ async function imageTypeOf(
 /** `requested` row kept within a detector of `rows` rows; null for its middle */
 export function clampRow(
   requested: number | null,
-  rows: number | undefined,
+  rows: number | null | undefined,
 ): number | null {
-  if (requested === null || rows === undefined) return null;
+  if (requested === null || rows == null) return requested;
   return Math.min(Math.max(requested, 0), rows - 1);
 }
 
@@ -125,8 +125,6 @@ export function clampRow(
 export function useTomographyData(requestedRow: number | null): {
   summary: TomographySummary | null;
   sinogram: Sinogram | null;
-  /** The row shown: `requestedRow` within the detector, null for the middle */
-  row: number | null;
   status: ScanStatus | null;
   /** Why the run can't be shown (Tiled's 404 or 422 detail); polling stops */
   error: string | null;
@@ -139,9 +137,10 @@ export function useTomographyData(requestedRow: number | null): {
   const [sinogram, setSinogram] = useState<Sinogram | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  // A row past the detector (another tab, an earlier scan) is clamped; until
-  // the frame shape is known, Tiled's default, the middle
-  const row = clampRow(requestedRow, summary?.frame_shape?.[0]);
+  // A row past this scan's detector is clamped, once its frame shape is known
+  const frameRows = summary?.frame_shape?.[0];
+  const row =
+    frameRows === undefined ? requestedRow : clampRow(requestedRow, frameRows);
 
   /** The run shown, for the scan events' listener */
   const runRef = useRef<Run | null>(null);
@@ -238,5 +237,5 @@ export function useTomographyData(requestedRow: number | null): {
     return pollScan(poll, { running, setStatus, immediate: true });
   }, [run, running, row, error]);
 
-  return { summary, sinogram, row, status, error };
+  return { summary, sinogram, status, error };
 }
