@@ -12,10 +12,12 @@
     "relay": "relay-compiler"
   },
   "dependencies": {
-    "@atlas/auth": "workspace:*"
+    "@atlas/auth": "workspace:*",
+    "react": "catalog:"
   },
   "devDependencies": {
     "@atlas/vitest-conf": "workspace:*",
+    "@types/react": "catalog:",
     "@types/react-relay": "^18.2.1",
     "@types/relay-runtime": "^20.1.1",
     "@types/relay-test-utils": "^19.0.0",

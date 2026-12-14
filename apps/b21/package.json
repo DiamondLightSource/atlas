@@ -20,6 +20,7 @@
     "@atlas/blueapi-ui": "workspace:*",
     "@atlas/instrument-session": "workspace:*",
     "@atlas/pvws-config": "workspace:*",
+    "@atlas/supergraph": "workspace:*",
     "@diamondlightsource/cs-web-lib": "catalog:",
     "@diamondlightsource/sci-react-ui": "catalog:",
     "@emotion/react": "catalog:",
@@ -30,7 +31,9 @@
     "react": "catalog:",
     "react-dom": "catalog:",
     "react-redux": "^7.2.9",
-    "react-router-dom": "catalog:"
+    "react-relay": "catalog:",
+    "react-router-dom": "catalog:",
+    "relay-runtime": "catalog:"
   },
   "devDependencies": {
     "@atlas/vitest-conf": "workspace:*",
