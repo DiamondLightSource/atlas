@@ -8,10 +8,19 @@ import { router } from "./router";
 
 import { AppProviders } from "./AppProviders";
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <AppProviders theme={DiamondDSTheme}>
-      <RouterProvider router={router} />
-    </AppProviders>
-  </StrictMode>,
+async function enableMocking() {
+  if (import.meta.env.DEV) {
+    const { worker } = await import("./mocks/browser");
+    return worker.start();
+  }
+}
+
+enableMocking().then(() =>
+  createRoot(document.getElementById("root")!).render(
+    <StrictMode>
+      <AppProviders theme={DiamondDSTheme}>
+        <RouterProvider router={router} />
+      </AppProviders>
+    </StrictMode>,
+  ),
 );

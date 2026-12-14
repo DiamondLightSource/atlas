@@ -22,6 +22,15 @@ ui-base:
           name: p48-tiled
           port: 8000
 
+    - id: glazed
+      path: /api/glazed/
+      rewriteTarget: /
+      ws: true
+      target:
+        service:
+          name: p48-tiled-glazed
+          port: 3000
+
     - id: supergraph
       path: /api/supergraph
       rewriteTarget: /graphql

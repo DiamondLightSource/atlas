@@ -13,11 +13,16 @@
   "dependencies": {
     "@atlas/app-shell": "workspace:*",
     "@atlas/auth": "workspace:*",
+    "@atlas/blueapi": "workspace:*",
+    "@atlas/blueapi-query": "workspace:*",
+    "@atlas/blueapi-ui": "workspace:*",
+    "@atlas/run-events": "workspace:*",
     "@diamondlightsource/sci-react-ui": "0.8.0",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
     "@jupyterlab/services": "^7.5.11",
     "@mui/material": "^7.3.11",
+    "@tanstack/react-query": "^5.90.21",
     "lucide-react": "^1.60.0",
     "react-router-dom": "^7.18.1"
   },
@@ -26,7 +31,13 @@
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.5.7",
     "globals": "^17.13.0",
+    "msw": "^3.0.10",
     "vite": "^7.3.1",
     "vitest": "^5.0.5"
+  },
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
   }
 }

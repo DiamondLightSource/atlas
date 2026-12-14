@@ -17,12 +17,12 @@
   "devDependencies": {
     "@atlas/vitest-conf": "workspace:*",
     "graphql": "^16.14.2",
-    "msw": "^3.0.4",
+    "msw": "^3.0.10",
     "vitest": "*"
   },
   "peerDependencies": {
     "graphql": "^16.14.2",
-    "msw": "^3.0.4",
+    "msw": "^3.0.10",
     "react": "^18.3.1"
   },
   "peerDependenciesMeta": {
