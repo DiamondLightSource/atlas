@@ -7,6 +7,7 @@ import { getContainersForInstrumentQuery } from "../../graphql/getContainersForI
 import { useQuery } from "@apollo/client/react";
 import { useLocation } from "react-router-dom";
 import { useEffect, useMemo, useState } from "react";
+import { routePath } from "@atlas/app-shell";
 
 
 // Could probably get the positionOptions from the query but this may
@@ -90,9 +91,12 @@ export function PuckPositions() {
       for (const row of tableData) {
         if (row.parentPosition !== null) {
           console.log(row.parentPosition);
-          updatedPositions.filter((pos) => pos.puckPosition === row.parentPosition).map((pos) => pos.isMounted=true)
+          updatedPositions
+            .filter((pos) => pos.puckPosition === row.parentPosition).map((pos) => pos.isMounted=true)
+          //.map((pos) => pos.isMounted=true ? (row.parentPosition !== null && row.parentPosition === pos.puckPosition) : pos.isMounted=false)
         }
         // ACHTUNG! Only half works, needs to put isMounted back to false when value changes!!!
+        // it's also delayed...
       }
       return updatedPositions;
     });
