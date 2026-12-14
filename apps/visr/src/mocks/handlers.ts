@@ -4,6 +4,14 @@ import plansResponse from "./plans-response.json";
 import { binnedReadback, binnedSetpoint, mapData } from "./mock_data";
 import type { ScanEventMessage } from "../hooks/scanEvents";
 import instrumentSessionResponse from "./instrumentSessions-response.json";
+import {
+  calibrationError,
+  metadataOf,
+  mockRun,
+  sendTomographyScan,
+  sinogramOf,
+  summaryOf,
+} from "./tomography";
 
 const fakeTaskId = "7304e8e0-81c6-4978-9a9d-9046ab79ce3c";
 
@@ -80,6 +88,43 @@ export const handlers = [
     return HttpResponse.json({ values: data });
   }),
 
+  http.get("/api/data/metadata/*", ({ params }) => {
+    return HttpResponse.json(metadataOf(String(params[0])));
+  }),
+
+  http.get("/api/data/tomography/summary/*", ({ params }) => {
+    const path = String(params[0]);
+    if (mockRun(path)?.imageType !== "projection") {
+      return HttpResponse.json(
+        { detail: `Run '${path}' is not a tomography projections run` },
+        { status: 422 },
+      );
+    }
+    return HttpResponse.json(summaryOf(path));
+  }),
+
+  http.get("/api/data/tomography/sinogram/*", ({ params, request }) => {
+    const path = String(params[0]);
+    const url = new URL(request.url);
+    const error =
+      mockRun(path)?.imageType !== "projection"
+        ? `Run '${path}' is not a tomography projections run`
+        : calibrationError(path);
+    if (error) {
+      return HttpResponse.json({ detail: error }, { status: 422 });
+    }
+    const row = url.searchParams.get("row");
+    const size = Number(url.searchParams.get("size") ?? 512);
+    const sinogram = sinogramOf(path, row === null ? null : Number(row), size);
+    if (!sinogram) {
+      return HttpResponse.json(
+        { detail: `Run '${path}' has no projections yet` },
+        { status: 503, headers: { "Retry-After": "1" } },
+      );
+    }
+    return HttpResponse.json(sinogram);
+  }),
+
   http.get("/api/data/events", async () => {
     const encoder = new TextEncoder();
 
@@ -87,9 +132,13 @@ export const handlers = [
     const stream = new ReadableStream({
       start(controller) {
         const send = (event: ScanEventMessage) => {
-          controller.enqueue(
-            encoder.encode(`data: ${JSON.stringify(event)}\n\n`),
-          );
+          try {
+            controller.enqueue(
+              encoder.encode(`data: ${JSON.stringify(event)}\n\n`),
+            );
+          } catch {
+            /* the page has closed the stream */
+          }
         };
 
         // scan starts
@@ -116,6 +165,11 @@ export const handlers = [
             });
           }
         }, 200);
+
+        // then a tomography scan, and one without darks, whose projections
+        // Tiled can't correct (422)
+        const ends = sendTomographyScan(send, 6000);
+        sendTomographyScan(send, ends + 8000, false);
       },
     });
 

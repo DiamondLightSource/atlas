@@ -1,27 +1,23 @@
 import { Box } from "@mui/material";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import TomographyControls from "./TomographyControls";
 import { TomographyForm } from "./TomographyForm";
 import { Plane } from "./plane";
 import ControlsDrawer from "../ControlsDrawer";
 import TomographyPlots from "./TomographyPlots";
 import { useSharedState } from "../../hooks/useSharedState";
+import { useReconstructionVolume } from "./useReconstructionVolume";
+import { useTomographyData } from "./useTomographyData";
 
-// ---------------------------------------------------------------------------
-// Types
-// ---------------------------------------------------------------------------
-
-interface Volume {
-  volumeData: Uint8Array;
-  volumeShape: [number, number, number];
-}
+/** Narrowest a plot cell gets before the page scrolls sideways */
+const MIN_CELL_WIDTH = 200;
 
 // ---------------------------------------------------------------------------
 // Component
 // ---------------------------------------------------------------------------
 
 function TomographyView() {
-  const [volume, setVolume] = useState<Volume | null>(null);
+  const volume = useReconstructionVolume();
   // const [revolve, setRevolve] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(true);
 
@@ -29,28 +25,31 @@ function TomographyView() {
   const [slice, setSlice] = useSharedState("tomography:slice", 0);
   const [plane, setPlane] = useSharedState<Plane>("tomography:plane", Plane.Z);
   const [threshold, setThreshold] = useSharedState("tomography:threshold", 38); // 38/255 ≈ 0.15, the renderer's old default
+  // null for the detector's middle row
+  const [sinogramRow, setSinogramRow] = useSharedState<number | null>(
+    "tomography:sinogramRow",
+    null,
+  );
+
+  const { summary, sinogram, row, status, error } =
+    useTomographyData(sinogramRow);
 
   // -------------------------------------------------------------------------
-  // Load test volume
+  // Reconstruction workflow: not triggered yet, as the trigger isn't decided.
+  // Spectroscopy's is the pattern it may follow: submit once the projections
+  // run has finished with usable darks and flats.
   // -------------------------------------------------------------------------
-  useEffect(() => {
-    async function loadTestVolume() {
-      const [metaRes, rawRes] = await Promise.all([
-        fetch("/test-data/volume.json"),
-        fetch("/test-data/volume.raw"),
-      ]);
-      const meta = (await metaRes.json()) as {
-        shape: [number, number, number];
-      };
-      const buffer = await rawRes.arrayBuffer();
-      setVolume({
-        volumeData: new Uint8Array(buffer),
-        volumeShape: meta.shape,
-      });
-    }
-
-    loadTestVolume();
-  }, []);
+  // const { instrumentSession } = useInstrumentSession();
+  // const submitWorkflow = useSubmitWorkflow("visr-reconstruction");
+  // const submitted = useRef<string | null>(null); // once per run
+  // useEffect(() => {
+  //   if (!summary?.finished || summary.calibration_error) return;
+  //   if (!summary.calibration?.dark || !summary.calibration.flat) return;
+  //   const visit = visitTextToVisit(instrumentSession ?? undefined);
+  //   if (!visit || submitted.current === summary.path) return;
+  //   submitted.current = summary.path;
+  //   submitWorkflow(visit, { "projections-path": summary.path });
+  // }, [summary, instrumentSession, submitWorkflow]);
 
   // -------------------------------------------------------------------------
   // Handlers
@@ -65,6 +64,10 @@ function TomographyView() {
 
   const handleThreshold = (_event: Event, newValue: number | number[]) => {
     setThreshold(typeof newValue === "number" ? newValue : newValue[0]);
+  };
+
+  const handleSinogramRow = (_event: Event, newValue: number | number[]) => {
+    setSinogramRow(typeof newValue === "number" ? newValue : newValue[0]);
   };
 
   // revolve to be implemented
@@ -87,7 +90,8 @@ function TomographyView() {
       sx={{
         display: "flex",
         flexDirection: "column",
-        minWidth: 260 * 3,
+        // overview (with the drawer open), detector, sinogram, reconstruction, slice
+        minWidth: MIN_CELL_WIDTH * (drawerOpen ? 5 : 4),
         height: "100%",
       }}
     >
@@ -99,6 +103,10 @@ function TomographyView() {
         threshold={threshold}
         volumeShape={volume.volumeShape}
         drawerOpen={drawerOpen}
+        summary={summary}
+        sinogram={sinogram}
+        sinogramError={error}
+        status={status}
       />
       <ControlsDrawer
         open={drawerOpen}
@@ -110,10 +118,13 @@ function TomographyView() {
             onSlide={handleSlider}
             onSetDirection={handlePlane}
             onThreshold={handleThreshold}
+            onSinogramRow={handleSinogramRow}
             plane={plane}
             slice={clampedSlice}
             threshold={threshold}
             volumeShape={volume.volumeShape}
+            sinogramRow={row}
+            detectorRows={summary?.frame_shape?.[0] ?? null}
           />,
         ]}
       />

@@ -1,8 +1,10 @@
 import type { NDT } from "@diamondlightsource/davidia";
 import ndarray from "ndarray";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useScanEvents } from "../../hooks/scanEvents/useScanEvents";
-import type { ScanStatus } from "./scanStatus";
+import { fetchJson, type NotReady } from "../../utils/fetchJson";
+import { pollScan, type PollResult } from "../../utils/pollScan";
+import type { ScanStatus } from "../scanStatus";
 
 /** SpectroscopyData wrapped as NDT for ease of Davidia plotting */
 export interface DataChannels {
@@ -247,28 +249,6 @@ export function binEdgesToAxis(edges: number[]): NDT {
   return ndarray(Float64Array.from(edges), [edges.length]) as NDT;
 }
 
-/** /binned or /render answered 503: the data file is behind the catalog, try again shortly */
-export type NotReady = { notReady: true; retryAfterMs: number };
-
-/**
- * The JSON at `url`, or NotReady when the server says the data isn't written
- * yet (503, waiting as long as its Retry-After asks, 1 s by default). Any
- * other failure throws.
- */
-async function fetchJson<T>(url: string): Promise<T | NotReady> {
-  const resp = await fetch(url);
-  if (resp.status === 503) {
-    const seconds = Number(resp.headers.get("Retry-After"));
-    return {
-      notReady: true,
-      retryAfterMs:
-        (Number.isFinite(seconds) && seconds > 0 ? seconds : 1) * 1000,
-    };
-  }
-  if (!resp.ok) throw new Error(resp.statusText);
-  return await resp.json(); // here we should use zod
-}
-
 /** The binned images of a run, or NotReady */
 export function fetchData(uuid: string): Promise<SpectroscopyData | NotReady> {
   return fetchJson<SpectroscopyData>(`/api/data/binned/${uuid}`);
@@ -291,12 +271,6 @@ function pixelEdges(start: number, stop: number, count: number): number[] {
     (_, i) => start + ((stop - start) * i) / count,
   );
 }
-
-/** Tries for the final image of a scan, when a 503 isn't followed by another poll */
-const FINAL_POLL_ATTEMPTS = 10;
-
-/** What one poll got: the data, a failure, or the wait the server asked for */
-type PollResult = "done" | "error" | { retryAfterMs: number };
 
 // initial axes must have min three points...
 const INITIAL_EDGES = [-0.25, 0.25, 0.5, 0.75];
@@ -397,9 +371,6 @@ export function useSpectroscopyData(
   );
   const data = useMemo(() => toChannels(answer, stripes), [answer, stripes]);
 
-  /** Cached interval id */
-  const pollInterval = useRef<ReturnType<typeof setInterval> | null>(null);
-
   // React to scan updates
   useEffect(() => {
     if (!scanEvent) return;
@@ -419,15 +390,15 @@ export function useSpectroscopyData(
 
   // Poll during scan + once more afterwards
   useEffect(() => {
-    let cancelled = false;
+    if (!uuid) return;
+    const run = uuid;
 
-    async function poll(): Promise<PollResult> {
-      if (!uuid) return "error";
+    async function poll(cancelled: () => boolean): Promise<PollResult> {
       try {
         const resp = await (kind === "cells"
-          ? fetchData(uuid)
-          : fetchRender(uuid, kind));
-        if (cancelled) return "done"; // the kind or scan changed meanwhile
+          ? fetchData(run)
+          : fetchRender(run, kind));
+        if (cancelled()) return "done"; // the kind or scan changed meanwhile
         if ("notReady" in resp) return resp; // the next poll tries again
         setAnswer(resp);
       } catch (err) {
@@ -437,43 +408,7 @@ export function useSpectroscopyData(
       return "done";
     }
 
-    /** The last poll after a scan ends: no later poll will follow a 503, so retry */
-    async function finalPoll() {
-      // a failed scan stays "failed", whatever its last points do
-      const settle = (next: ScanStatus) =>
-        setStatus(current => (current === "failed" ? current : next));
-      for (
-        let attempt = 0;
-        attempt < FINAL_POLL_ATTEMPTS && !cancelled;
-        attempt++
-      ) {
-        const result = await poll();
-        if (cancelled) return;
-        if (result === "done") return settle("complete");
-        if (result === "error") return settle("lastPointsMissing");
-        settle("loadingLastPoints");
-        await new Promise(resolve => setTimeout(resolve, result.retryAfterMs));
-      }
-      if (!cancelled) settle("lastPointsMissing");
-    }
-
-    if (running && uuid) {
-      // start polling
-      pollInterval.current = setInterval(poll, 500); // 2 Hz
-    } else if (!running && uuid) {
-      // The scan has ended: poll once more for its last points. (The previous
-      // run of this effect has already cleared the interval, so this can't
-      // depend on the interval still being set.)
-      void finalPoll();
-    }
-
-    return () => {
-      cancelled = true;
-      if (pollInterval.current) {
-        clearInterval(pollInterval.current);
-        pollInterval.current = null;
-      }
-    };
+    return pollScan(poll, { running, setStatus });
   }, [running, uuid, kind]);
 
   return { data, running, status };

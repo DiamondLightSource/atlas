@@ -12,20 +12,28 @@ interface Props {
   onSlide: (event: Event, newValue: number | number[]) => void;
   onSetDirection: (event: React.ChangeEvent<HTMLInputElement>) => void;
   onThreshold: (event: Event, newValue: number | number[]) => void;
+  onSinogramRow: (event: Event, newValue: number | number[]) => void;
   plane: Plane;
   slice: number;
   threshold: number;
   volumeShape: [number, number, number];
+  /** The sinogram's detector row, null for the middle one */
+  sinogramRow: number | null;
+  /** The detector's rows, null until a scan's summary has arrived */
+  detectorRows: number | null;
 }
 
 export default function Controls({
   onSlide,
   onSetDirection,
   onThreshold,
+  onSinogramRow,
   plane,
   slice,
   threshold,
   volumeShape,
+  sinogramRow,
+  detectorRows,
 }: Props) {
   const maxSlice: Record<Plane, number> = {
     [Plane.Z]: volumeShape[0] - 1,
@@ -42,6 +50,29 @@ export default function Controls({
         p: 3,
       }}
     >
+      <Typography variant="overline" color="primary">
+        Sinogram
+      </Typography>
+
+      <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
+        <Typography variant="body2" color="primary">
+          Row
+        </Typography>
+        <Slider
+          shiftStep={10}
+          step={1}
+          min={0}
+          max={detectorRows ? detectorRows - 1 : 0}
+          disabled={!detectorRows}
+          valueLabelDisplay="auto"
+          onChange={onSinogramRow}
+          value={
+            sinogramRow ?? (detectorRows ? Math.floor(detectorRows / 2) : 0)
+          }
+          aria-label="Sinogram row"
+        />
+      </Box>
+
       <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
         <Typography variant="body2" color="primary">
           Threshold

@@ -1,16 +1,22 @@
 import { Box, Typography } from "@mui/material";
 import { ReactGridLayout, useContainerWidth } from "react-grid-layout";
 import { useLayoutEffect, useState } from "react";
+import SinogramViewer from "./SinogramViewer";
 import SliceViewer from "./SliceViewer";
 import VolumeRenderer from "./VolumeRenderer";
 import { Plane } from "./plane";
 import CamPva from "../CamPva";
 import type { Cell } from "../cell";
+import ScanStatusLine from "../ScanStatusLine";
+import type { ScanStatus } from "../scanStatus";
+import type { Sinogram, TomographySummary } from "./useTomographyData";
 
 const OVERVIEW_SRC =
   "https://visr-pvws.diamond.ac.uk/mjpg/BL01C-DI-DCAM-01:PVA:OUTPUT";
 const DETECTOR_SRC =
   "https://visr-pvws.diamond.ac.uk/mjpg/BL01C-DI-DCAM-05:PVA:OUTPUT";
+/** The beamline whose Tiled catalog holds the scans (the helm chart's b01-1-tiled) */
+export const TILED_BEAMLINE = "b01-1";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -24,6 +30,20 @@ interface Props {
   slice: number;
   plane: Plane;
   threshold: number;
+  summary: TomographySummary | null;
+  sinogram: Sinogram | null;
+  /** Why the sinogram can't be shown */
+  sinogramError: string | null;
+  status: ScanStatus | null;
+}
+
+/** "n / expected projections", or "n projections" when the total is unknown */
+function progressOf(summary: TomographySummary | null): string | null {
+  if (!summary) return null;
+  const { n_projections: n, n_expected: expected } = summary;
+  return expected === null
+    ? `${n} projections`
+    : `${n} / ${expected} projections`;
 }
 
 // ---------------------------------------------------------------------------
@@ -37,6 +57,10 @@ function TomographyPlots({
   slice,
   threshold,
   drawerOpen,
+  summary,
+  sinogram,
+  sinogramError,
+  status,
 }: Props) {
   const { width, containerRef, mounted } = useContainerWidth();
 
@@ -86,6 +110,11 @@ function TomographyPlots({
       content: <CamPva src={DETECTOR_SRC} alt="Detector camera" />,
     },
     {
+      key: "sinogram",
+      title: "Sinogram",
+      content: <SinogramViewer sinogram={sinogram} error={sinogramError} />,
+    },
+    {
       key: "reconstruction",
       title: "Reconstruction",
       content: (
@@ -111,8 +140,8 @@ function TomographyPlots({
     },
   ];
 
-  // Drawer open: overview + 3 plots (4x1)
-  // Drawer closed: 3 plots only (3x1)
+  // Drawer open: overview + 4 plots (5x1)
+  // Drawer closed: 4 plots only (4x1)
   const cells = drawerOpen ? [overviewCell, ...plotCells] : plotCells;
   const cols = cells.length;
 
@@ -176,32 +205,48 @@ function TomographyPlots({
   // -------------------------------------------------------------------------
   return (
     <Box
-      ref={containerRef! as React.RefObject<HTMLDivElement>}
       sx={{
         flex: "1 1 0",
+        display: "flex",
+        flexDirection: "column",
         width: "100%",
         minWidth: 0,
-        height: gridHeight,
-        minHeight: minimumGridHeight,
-        overflow: "visible",
+        minHeight: 0,
       }}
     >
-      {mounted && (
-        <ReactGridLayout
-          layout={layout}
-          width={width}
-          style={{ height: gridHeight }}
-          gridConfig={{
-            cols: cols,
-            rowHeight: rowHeight,
-            margin: [0, 0],
-          }}
-          autoSize
-          onLayoutChange={() => {}}
-        >
-          {plots}
-        </ReactGridLayout>
-      )}
+      <Box
+        ref={containerRef! as React.RefObject<HTMLDivElement>}
+        sx={{
+          flex: "1 1 0",
+          width: "100%",
+          minWidth: 0,
+          height: gridHeight,
+          minHeight: minimumGridHeight,
+          overflow: "visible",
+        }}
+      >
+        {mounted && (
+          <ReactGridLayout
+            layout={layout}
+            width={width}
+            style={{ height: gridHeight }}
+            gridConfig={{
+              cols: cols,
+              rowHeight: rowHeight,
+              margin: [0, 0],
+            }}
+            autoSize
+            onLayoutChange={() => {}}
+          >
+            {plots}
+          </ReactGridLayout>
+        )}
+      </Box>
+      <ScanStatusLine
+        status={status}
+        note={summary?.calibration_error}
+        progress={progressOf(summary)}
+      />
     </Box>
   );
 }
