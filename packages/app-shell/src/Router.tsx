@@ -42,6 +42,8 @@ export interface LabelledRoute {
   name: string;
   path?: string;
   isProtected?: boolean;
+  /** If logged out: redirect to "/" (default) or show a login button */
+  authRedirect?: boolean;
 }
 
 /**
@@ -80,7 +82,7 @@ function childRoute(section: Section): RouteObject {
     <TabbedPanel basePath={`/${sectionPath}`} tabs={tabbedPages} />
   );
   const element = section.isProtected ? (
-    <AuthGuard element={rawElement} />
+    <AuthGuard element={rawElement} redirect={section.authRedirect} />
   ) : (
     rawElement
   );

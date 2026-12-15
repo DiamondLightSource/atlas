@@ -5,7 +5,7 @@ import {
 } from "@diamondlightsource/sci-react-ui";
 import type { RouterProps } from "./Router";
 import { DRAWER_STATE_KEY } from "./usePersistentDrawerState";
-import { Layout } from "./Layout";
+import { Layout, toNavItemGroups } from "./Layout";
 import { createMemoryRouter, RouterProvider } from "react-router-dom";
 import { AuthContextProvider } from "@atlas/auth";
 import { testAuthProvider } from "./TestUtils";
@@ -96,6 +96,27 @@ describe("Layout", () => {
 
     // but not protected one
     expect(screen.queryByTestId("experiment-icon")).not.toBeInTheDocument();
+  });
+
+  it("shows protected sections without redirect when unauthenticated", () => {
+    const navigation: RouterProps["navigation"] = [
+      {
+        sections: [
+          { name: "Redirects", isProtected: true, icon: <div />, pages: [] },
+          {
+            name: "NoRedirect",
+            isProtected: true,
+            authRedirect: false,
+            icon: <div />,
+            pages: [],
+          },
+        ],
+      },
+    ];
+
+    const [group] = toNavItemGroups({ title: "test", navigation }, false);
+
+    expect(group.navItems.map((item) => item.label)).toEqual(["NoRedirect"]);
   });
 
   describe("global panel", () => {

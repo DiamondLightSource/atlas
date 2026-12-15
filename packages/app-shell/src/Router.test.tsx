@@ -111,6 +111,33 @@ describe("createRouter", () => {
     });
   });
 
+  it("passes a protected section's authRedirect to its AuthGuard", () => {
+    const router = createRouter({
+      title: "test",
+      navigation: [
+        {
+          sections: [
+            {
+              name: "Guarded",
+              path: "guarded",
+              isProtected: true,
+              authRedirect: false,
+              icon: <div />,
+              pages: [{ name: "GuardedPage", element: <div /> }],
+            },
+          ],
+        },
+      ],
+    });
+    const section = router.routes[0].children!.find(
+      (child) => child.path === "guarded",
+    )!;
+
+    const element = getReactElement(section.element);
+    expect(element.type).toBe(AuthGuard);
+    expect(element.props).toMatchObject({ redirect: false });
+  });
+
   it("adds an index route to each non-index child, redirecting to first panel", () => {
     const children = router.routes[0].children!.filter((child) => !child.index);
     children.forEach((child) => {
