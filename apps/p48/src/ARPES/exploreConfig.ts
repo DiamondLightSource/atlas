@@ -1,0 +1,154 @@
+/**
+ * Plot linking for the ARPES explore page.
+ *
+ * The davidia server loads one ARPES cube (polar angle x angle x energy) and the
+ * plots are linked by selections:
+ *   - the polar-angle selection on the energy map sums the cube over polar angle
+ *     into the detector image (angle x energy);
+ *   - the energy selection on the detector image sums the cube over energy
+ *     into the energy map (polar angle x angle);
+ *   - the angle and energy selections on the detector image give the EDC, the MDC
+ *     and the sum where they intersect.
+ */
+import {
+  AxialSelection,
+  type EventConfig,
+  type PlotConfig,
+  type SelectionBase,
+  type SelectionOptions,
+  type SourceConfig,
+} from "@diamondlightsource/davidia";
+
+/** Demo data - on p48 the file is mounted into the davidia server from a PVC */
+const DEMO_SOURCE: SourceConfig = {
+  plugin: "NXSImageSourcePlugin",
+  path: "demos/i05-1-62874.nxs",
+  dataset: "entry1/analyser/data",
+  activate: true,
+};
+
+/** Initial selections cover this fraction of the axis range, centred */
+const SELECTION_FRACTION = 0.03;
+const COLOURS = {
+  polarAngle: "#86d03c",
+  energy: "#009e73",
+  angle: "#2979ff",
+};
+
+/** Plot ids for one page. The server gives plots starting with "explore-" their own baton (DVD_BATON_FREE_PREFIX). */
+export function explorePlotIds(prefix: string) {
+  return {
+    energyMap: `${prefix}plot_0`,
+    detectorImage: `${prefix}plot_1`,
+    mdc: `${prefix}dep_plot_1_vertical`,
+    edc: `${prefix}dep_plot_1_horizontal`,
+    intersection: `${prefix}dep_plot_1_intersection`,
+  };
+}
+
+type PlotIds = ReturnType<typeof explorePlotIds>;
+
+export function exploreConfig(ids: PlotIds) {
+  return {
+    energyMap: {
+      source: DEMO_SOURCE,
+      events: [
+        {
+          plugin: "AxisIntegrationPlugin",
+          source_plot_id: ids.energyMap,
+          output_plot_id: ids.detectorImage,
+          integration_axis: 0,
+          selection_dimension: 0,
+          reduction: "mean",
+          transpose: true,
+          reverse_output_axis: 0,
+          title: "Detector Image",
+        },
+      ] satisfies EventConfig[],
+      initialSelections: (config: PlotConfig): SelectionBase[] =>
+        [
+          centredSelection(
+            config.xValues,
+            0,
+            "polar-angle-selection",
+            COLOURS.polarAngle,
+          ),
+        ].filter((s) => s !== null),
+      /** One selection of each type */
+      selectionOptions: { horizontalAxis: 1 } satisfies SelectionOptions,
+    },
+    detectorImage: {
+      events: [
+        {
+          plugin: "AxisIntegrationPlugin",
+          source_plot_id: ids.energyMap,
+          output_plot_id: ids.energyMap,
+          integration_axis: 2,
+          selection_dimension: 1,
+          reduction: "mean",
+          transpose: true,
+          reverse_output_axis: 0,
+          title: "Constant Energy Map",
+        },
+        {
+          plugin: "AxisProfilePlugin",
+          vertical_plot_id: ids.mdc,
+          horizontal_plot_id: ids.edc,
+        },
+        { plugin: "IntersectionSumPlugin", output_plot_id: ids.intersection },
+      ] satisfies EventConfig[],
+      initialSelections: (config: PlotConfig): SelectionBase[] =>
+        [
+          centredSelection(
+            config.yValues,
+            1,
+            "energy-selection",
+            COLOURS.energy,
+          ),
+          centredSelection(config.xValues, 0, "angle-selection", COLOURS.angle),
+        ].filter((s) => s !== null),
+      /** One selection of each type */
+      selectionOptions: {
+        verticalAxis: 1,
+        horizontalAxis: 1,
+      } satisfies SelectionOptions,
+    },
+  };
+}
+
+export function centredRange(
+  data: ArrayLike<number>,
+  fraction = SELECTION_FRACTION,
+): { start: number; length: number } | null {
+  let min = Number.POSITIVE_INFINITY;
+  let max = Number.NEGATIVE_INFINITY;
+  for (let i = 0; i < data.length; i++) {
+    const value = data[i];
+    if (Number.isFinite(value)) {
+      min = Math.min(min, value);
+      max = Math.max(max, value);
+    }
+  }
+  if (min > max) return null;
+  const length = (max - min) * fraction;
+  return { start: min + (max - min - length) / 2, length };
+}
+
+function centredSelection(
+  axisValues: { data: ArrayLike<number> } | undefined,
+  dimension: 0 | 1,
+  name: string,
+  colour: string,
+): AxialSelection | null {
+  const range = axisValues && centredRange(axisValues.data);
+  if (!range) return null;
+  const selection = new AxialSelection(
+    dimension === 0 ? [range.start, 0] : [0, range.start],
+    range.length,
+    dimension,
+  );
+  selection.id = name;
+  selection.name = name;
+  selection.colour = colour;
+  return selection;
+}

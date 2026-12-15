@@ -15,6 +15,9 @@ export default defineConfig({
       "relay-runtime",
     ],
   },
+  define: {
+    global: {},
+  },
   server: {
     proxy: {
       "/api/scripting": {
@@ -31,6 +34,12 @@ export default defineConfig({
             proxyReq.setHeader("origin", target),
           );
         },
+      },
+      "/api/davidia": {
+        target: "http://localhost:8000",
+        ws: true,
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api\/davidia/, ""),
       },
     },
   },
