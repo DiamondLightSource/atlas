@@ -1,5 +1,5 @@
 # Base stage with Node.js and pnpm
-FROM node:24-bookworm AS base
+FROM node:24-trixie AS base
 WORKDIR /workspaces
 
 # Install system dependencies
