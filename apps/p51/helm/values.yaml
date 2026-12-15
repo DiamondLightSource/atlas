@@ -12,7 +12,7 @@ ui-base:
       rewriteTarget: /
       target:
         external:
-          uri: https://p51.diamond.ac.uk
+          uri: https://p51-blueapi.diamond.ac.uk
 
     - id: tiled
       path: /api/data/

@@ -25,7 +25,7 @@ enableMocking().then(() => {
   createRoot(document.getElementById("root")!).render(
     <StrictMode>
       <AppProviders
-        beamline="p51"
+        beamline="P51"
         theme={DiamondDSTheme}
         blueapi={blueapi}
         queryClient={queryClient}
