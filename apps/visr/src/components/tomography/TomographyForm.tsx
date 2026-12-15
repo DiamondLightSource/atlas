@@ -21,6 +21,7 @@ export function TomographyForm() {
   });
   const minProjections = 30;
   const maxProjections = 1440;
+  const minExposure = 0.001;
 
   const setField = <K extends keyof typeof formData>(
     key: K,
@@ -48,13 +49,8 @@ export function TomographyForm() {
       <Box
         sx={{
           display: "grid",
-          gridTemplateColumns: {
-            xs: "1fr",
-            sm: "1fr 1fr",
-            md: "repeat(3, 1fr)",
-          },
-          columnGap: 3,
-          rowGap: 4,
+          gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" },
+          gap: 3,
           alignItems: "start",
           pt: 2,
         }}
@@ -72,7 +68,7 @@ export function TomographyForm() {
           numberMode="scientific"
           defaultValue={formData.exposure_time}
           onCommit={v => setField("exposure_time", v)}
-          minValue={0.1}
+          minValue={minExposure}
         />
       </Box>
 
@@ -102,6 +98,29 @@ export function TomographyForm() {
           buttonText="Run"
         />
         <AbortButton />
+      </Box>
+
+      {/* Sample stage: lower into the liquid or lift out */}
+      <Box
+        sx={{
+          ...sectionSx,
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" },
+          gap: 2,
+        }}
+      >
+        <RunPlanButton
+          name="move_in_bath"
+          params={{}}
+          instrumentSession={instrumentSession}
+          buttonText="In bath"
+        />
+        <RunPlanButton
+          name="move_out_bath"
+          params={{}}
+          instrumentSession={instrumentSession}
+          buttonText="Out of bath"
+        />
       </Box>
     </Box>
   );

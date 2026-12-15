@@ -1,7 +1,8 @@
 import { Box } from "@mui/material";
-import { HeatmapPlot } from "@diamondlightsource/davidia";
+import { ImagePlot } from "@diamondlightsource/davidia";
 import ndarray from "ndarray";
 import createArrayFromView from "../../utils/createArrayFromView";
+import { toRgbImage } from "../../utils/rgbImage";
 
 // Not importing Plane in case we move SliceViewer somewhere else as a generic component
 enum Plane {
@@ -15,7 +16,7 @@ interface Props {
   volumeShape: [number, number, number];
   plane: Plane;
   slice: number;
-  threshold?: number; // raw 0–255; values at or below render as the bottom of the colormap
+  threshold?: number; // raw 0–255; values at or below render black
   resizeKey?: string; //if this depends on a value, the plot will remount every time that value changes. If no need for it to remound, leave as undefined
 }
 export default function SliceViewer({
@@ -49,13 +50,19 @@ export default function SliceViewer({
   }
 
   return (
-    <HeatmapPlot
+    <ImagePlot
       key={resizeKey}
       aspect={"equal"}
       plotConfig={{}}
-      values={sliceNdarray}
-      domain={[threshold, 255]}
+      values={toRgbImage(
+        sliceNdarray.data,
+        sliceNdarray.shape as [number, number],
+        "gray",
+        undefined,
+        { cellPixels: 1, domain: [threshold, 255] },
+      )}
       customToolbarChildren={null}
+      tightAxes
     />
   );
 }

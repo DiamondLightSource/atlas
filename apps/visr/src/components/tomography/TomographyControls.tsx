@@ -12,20 +12,28 @@ interface Props {
   onSlide: (event: Event, newValue: number | number[]) => void;
   onSetDirection: (event: React.ChangeEvent<HTMLInputElement>) => void;
   onThreshold: (event: Event, newValue: number | number[]) => void;
+  onSinogramRow: (event: Event, newValue: number | number[]) => void;
   plane: Plane;
   slice: number;
   threshold: number;
   volumeShape: [number, number, number];
+  /** The sinogram's detector row, null for the middle one */
+  sinogramRow: number | null;
+  /** The detector's rows, from the last scan; null before any scan */
+  detectorRows: number | null;
 }
 
 export default function Controls({
   onSlide,
   onSetDirection,
   onThreshold,
+  onSinogramRow,
   plane,
   slice,
   threshold,
   volumeShape,
+  sinogramRow,
+  detectorRows,
 }: Props) {
   const maxSlice: Record<Plane, number> = {
     [Plane.Z]: volumeShape[0] - 1,
@@ -54,6 +62,32 @@ export default function Controls({
           onChange={onThreshold}
           valueLabelDisplay="auto"
           aria-label="Threshold"
+        />
+      </Box>
+
+      <Typography variant="overline" color="primary">
+        Sinogram
+      </Typography>
+
+      <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
+        <Typography variant="body2" color="primary">
+          Row
+        </Typography>
+        <Slider
+          shiftStep={10}
+          step={1}
+          min={0}
+          // before any scan the detector's size is unknown: centred, disabled
+          max={detectorRows ? detectorRows - 1 : 1}
+          disabled={!detectorRows}
+          // in the others' colour while waiting for a scan, not greyed out
+          sx={{ "&.Mui-disabled": { color: "primary.main" } }}
+          valueLabelDisplay="auto"
+          onChange={onSinogramRow}
+          value={
+            detectorRows ? (sinogramRow ?? Math.floor(detectorRows / 2)) : 0.5
+          }
+          aria-label="Sinogram row"
         />
       </Box>
 
