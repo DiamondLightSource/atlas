@@ -1,0 +1,34 @@
+{
+  "name": "@atlas/run-events",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./mocks": "./src/mocks.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "graphql-ws": "^6.0.8"
+  },
+  "devDependencies": {
+    "@atlas/vitest-conf": "workspace:*",
+    "@types/react": "catalog:",
+    "graphql": "^16.14.2",
+    "msw": "^3.0.4",
+    "vitest": "*"
+  },
+  "peerDependencies": {
+    "graphql": "^16.14.2",
+    "msw": "^3.0.4",
+    "react": "^18.3.1"
+  },
+  "peerDependenciesMeta": {
+    "msw": {
+      "optional": true
+    }
+  }
+}
