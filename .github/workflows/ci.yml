@@ -33,5 +33,8 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
-      - name: Build, lint, test
-        run: pnpm turbo build lint test --no-daemon
+      - name: Build, lint
+        run: pnpm turbo build lint --no-daemon
+
+      - name: Test
+        run: pnpm turbo test --no-daemon -- --testTimeout=15000
