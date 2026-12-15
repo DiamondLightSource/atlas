@@ -49,13 +49,8 @@ export function TomographyForm() {
       <Box
         sx={{
           display: "grid",
-          gridTemplateColumns: {
-            xs: "1fr",
-            sm: "1fr 1fr",
-            md: "repeat(3, 1fr)",
-          },
-          columnGap: 3,
-          rowGap: 4,
+          gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" },
+          gap: 3,
           alignItems: "start",
           pt: 2,
         }}
@@ -108,8 +103,9 @@ export function TomographyForm() {
       {/* Sample stage: lower into the liquid or lift out */}
       <Box
         sx={{
+          ...sectionSx,
           display: "grid",
-          gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" },
+          gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" },
           gap: 2,
         }}
       >
