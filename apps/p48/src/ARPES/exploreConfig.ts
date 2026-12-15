@@ -3,9 +3,9 @@
  *
  * The davidia server loads one ARPES cube (polar angle x angle x energy) and the
  * plots are linked by selections:
- *   - the polar-angle selection on the energy map sums the cube over polar angle
+ *   - the polar-angle selection on the energy map averages the cube over polar angle
  *     into the detector image (angle x energy);
- *   - the energy selection on the detector image sums the cube over energy
+ *   - the energy selection on the detector image averages the cube over energy
  *     into the energy map (polar angle x angle);
  *   - the angle and energy selections on the detector image give the EDC, the MDC
  *     and the sum where they intersect.
@@ -73,8 +73,8 @@ export function exploreConfig(ids: PlotIds) {
             "polar-angle-selection",
             COLOURS.polarAngle,
           ),
-        ].filter((s) => s !== null),
-      /** One selection of each type */
+        ].filter((selection) => selection !== null),
+      /** Only the polar-angle selection */
       selectionOptions: { horizontalAxis: 1 } satisfies SelectionOptions,
     },
     detectorImage: {
@@ -106,7 +106,7 @@ export function exploreConfig(ids: PlotIds) {
             COLOURS.energy,
           ),
           centredSelection(config.xValues, 0, "angle-selection", COLOURS.angle),
-        ].filter((s) => s !== null),
+        ].filter((selection) => selection !== null),
       /** One selection of each type */
       selectionOptions: {
         verticalAxis: 1,

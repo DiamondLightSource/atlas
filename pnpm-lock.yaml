@@ -521,6 +521,9 @@ importers:
       '@atlas/vitest-conf':
         specifier: workspace:*
         version: link:../../packages/vitest-conf
+      '@types/ndarray':
+        specifier: ^1.0.14
+        version: 1.1.0
       '@types/react':
         specifier: ^18.3.1
         version: 18.3.32
