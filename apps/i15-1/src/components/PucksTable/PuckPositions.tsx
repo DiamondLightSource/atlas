@@ -3,7 +3,7 @@ import { Box, useTheme } from "@mui/material";
 import { PuckBase, type PuckProps } from "./PuckBase";
 import { useQuery } from "@apollo/client/react";
 import { useLocation } from "react-router-dom";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import {
   GET_CONTAINERS,
   INSTRUMENT_KEY,
@@ -40,8 +40,6 @@ export function PuckPositions() {
   const theme = useTheme();
   const location = useLocation();
 
-  const [pucks, setPucks] = useState<PuckProps[]>(positionsOnTable);
-
   const { data } = useQuery(GET_CONTAINERS, {
     variables: {
       instrumentKeys: [INSTRUMENT_KEY],
@@ -67,17 +65,15 @@ export function PuckPositions() {
       }));
   }, [data]);
 
-  useEffect(() => {
-    setPucks(
-      positionsOnTable.map((pos) => ({
-        ...pos,
-        isMounted: tableData.some(
-          (row) =>
-            row.status === "Mounted" &&
-            row.parentPosition === pos.puckPosition
-        ),
-      }))
-    );
+  const pucks = useMemo<PuckProps[]>(() => {
+    return positionsOnTable.map((pos) => ({
+      ...pos,
+      isMounted: tableData.some(
+        (row) =>
+          row.status === "Mounted" &&
+          row.parentPosition === pos.puckPosition
+      ),
+    }));
   }, [tableData]);
 
   return (
