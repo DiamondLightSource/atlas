@@ -448,6 +448,12 @@ importers:
       '@mui/material':
         specifier: 'catalog:'
         version: 7.3.11(@emotion/react@11.14.0(@types/react@18.3.32)(react@18.3.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@18.3.32)(react@18.3.1))(@types/react@18.3.32)(react@18.3.1))(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@tanstack/react-query':
+        specifier: 'catalog:'
+        version: 5.108.4(@types/react@18.3.32)(react@18.3.1)
+      axios:
+        specifier: ^1.20.0
+        version: 1.22.0
       lucide-react:
         specifier: ^1.60.0
         version: 1.87.0(@types/react@18.3.32)(react@18.3.1)
@@ -479,12 +485,15 @@ importers:
       globals:
         specifier: ^17.13.0
         version: 17.15.0
+      msw:
+        specifier: ^2.10.4
+        version: 2.15.0(@types/node@25.9.12)(typescript@7.0.2)
       vite:
         specifier: ^7.3.1
         version: 7.3.8(@types/node@25.9.12)(jiti@2.7.0)(yaml@2.9.1)
       vitest:
         specifier: 'catalog:'
-        version: 5.1.2(@types/node@25.9.12)(@vitest/coverage-v8@5.1.2)(jsdom@26.1.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(msw@3.0.8(@types/node@25.9.12)(graphql@16.15.0)(typescript@7.0.2)(vite@7.3.8(@types/node@25.9.12)(jiti@2.7.0)(yaml@2.9.1)))(vite@7.3.8(@types/node@25.9.12)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.1.2(@types/node@25.9.12)(@vitest/coverage-v8@5.1.2)(jsdom@26.1.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(msw@2.15.0(@types/node@25.9.12)(typescript@7.0.2))(vite@7.3.8(@types/node@25.9.12)(jiti@2.7.0)(yaml@2.9.1))
 
   apps/p51:
     dependencies:
