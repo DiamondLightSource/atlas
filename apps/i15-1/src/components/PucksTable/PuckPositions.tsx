@@ -68,18 +68,16 @@ export function PuckPositions() {
   }, [data]);
 
   useEffect(() => {
-    setPucks(() => {
-      const updatedPositions: PuckProps[] = positionsOnTable;
-      for (const row of tableData) {
-        if (row.status === "Mounted") {
-          console.log(row.parentPosition, row.status);
-          updatedPositions
-            .filter((pos) => pos.puckPosition === row.parentPosition)
-            .map((pos) => pos.isMounted = true);
-        }
-      }
-      return updatedPositions;
-    });
+    setPucks(
+      positionsOnTable.map((pos) => ({
+        ...pos,
+        isMounted: tableData.some(
+          (row) =>
+            row.status === "Mounted" &&
+            row.parentPosition === pos.puckPosition
+        ),
+      }))
+    );
   }, [tableData]);
 
   return (
