@@ -8,7 +8,6 @@ export type PuckPositionOnTable = {
   column: string;
 };
 
-// COuld add name later for tooltip
 export type PuckProps = PuckPositionOnTable & {
   isMounted?: boolean;
   isDisabled?: boolean;
