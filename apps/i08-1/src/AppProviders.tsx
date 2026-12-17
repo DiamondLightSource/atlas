@@ -6,9 +6,9 @@ import { authProvider } from "./auth";
 import type { Api } from "@atlas/blueapi";
 import { BlueapiProvider } from "@atlas/blueapi-query";
 import { QueryClientProvider, type QueryClient } from "@tanstack/react-query";
-import { VisitsProvider } from "./VisitsProvider";
 import { RelayEnvironmentProvider } from "react-relay/hooks";
 import { relayEnvironment } from "./relay";
+import { VisitsProvider } from "./VisitsProvider";
 
 type Props = {
   beamline: string;

@@ -1,5 +1,4 @@
-import { render, screen, waitFor } from "@atlas/vitest-conf";
-import { fireEvent } from "@testing-library/react";
+import { render, screen, waitFor, fireEvent } from "@atlas/vitest-conf";
 import { PlanCard } from "./PlanCard";
 import type { Plan } from "@atlas/blueapi";
 

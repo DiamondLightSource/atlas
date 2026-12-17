@@ -1,6 +1,7 @@
 import { type SectionGroup, createRouter } from "@atlas/app-shell";
 import { LucideLayoutDashboard, LucideScanLine } from "lucide-react";
 import { Dashboard } from "./Dashboard";
+import { Console } from "./Console";
 import { ScansPage } from "./ScansPage";
 
 const navigation: SectionGroup[] = [
@@ -36,4 +37,12 @@ const navigation: SectionGroup[] = [
 export const router = createRouter({
   title: "P48",
   navigation,
+  panelComponents: {
+    components: [
+      {
+        label: "Console",
+        content: <Console />,
+      },
+    ],
+  },
 });
