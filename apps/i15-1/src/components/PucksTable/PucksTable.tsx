@@ -1,5 +1,4 @@
 import { useQuery, useMutation } from "@apollo/client/react";
-import type { TypedDocumentNode } from "@apollo/client";
 import {
   Button,
   Chip,
@@ -18,21 +17,6 @@ import {
   useMaterialReactTable,
   type MRT_ColumnDef,
 } from "material-react-table";
-import { getContainersForInstrumentQuery } from "../../graphql/getContainersForInstrumentQuery";
-import { addPuckToTableMutation } from "../../graphql/addPuckToTableMutation";
-import { removePuckFromTableMutation } from "../../graphql/removePuckFromTableMutation";
-import type {
-  GetContainersForInstrumentQuery,
-  GetContainersForInstrumentQueryVariables,
-} from "../../graphql/getContainersForInstrumentQuery.generated";
-import type {
-  AddPuckToTableMutation,
-  AddPuckToTableMutationVariables,
-} from "../../graphql/addPuckToTableMutation.generated";
-import type {
-  RemovePuckFromTableMutation,
-  RemovePuckFromTableMutationVariables,
-} from "../../graphql/removePuckFromTableMutation.generated";
 import {
   ADD_PUCK_TO_TABLE,
   GET_CONTAINERS,

@@ -10,12 +10,9 @@ export type PuckPositionOnTable = {
 
 // COuld add name later for tooltip
 export type PuckProps = PuckPositionOnTable & {
-  // color?: PuckStateColor; // this should be depending on state
   isMounted?: boolean;
   isDisabled?: boolean;
 };
-
-const COLOR_MAP = {};
 
 export function PuckBase(props: PuckProps) {
   let color: PuckStateColor;

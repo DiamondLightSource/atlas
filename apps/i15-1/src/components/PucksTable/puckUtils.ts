@@ -45,3 +45,16 @@ export const REMOVE_PUCK_FROM_TABLE: TypedDocumentNode<
   RemovePuckFromTableMutation,
   RemovePuckFromTableMutationVariables
 > = removePuckFromTableMutation;
+
+
+export function useGetContainers() {
+  const location = useLocation();
+  const { data, loading, error } = useQuery(GET_CONTAINERS, {
+      variables: {
+        instrumentKeys: [INSTRUMENT_KEY],
+      },
+      fetchPolicy: "cache-and-network",
+      context: { pathname: location.pathname },
+    });
+  return {data, loading, error};
+}
