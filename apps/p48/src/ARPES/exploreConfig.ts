@@ -153,8 +153,8 @@ export function centredRange(
 /**
  * An axial selection along `dimension`, covering {@link SELECTION_FRACTION} of the
  * axis values and centred on them, or null if there are no finite axis values.
- * Its id is `name`, so reloading the page replaces the selection on the server
- * instead of adding another one.
+ * Its id is `name`, so if the initial selections are sent again for the same plot
+ * (e.g. when it remounts), the server replaces them instead of adding duplicates.
  */
 function centredSelection(
   axisValues: { data: ArrayLike<number> } | undefined,

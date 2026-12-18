@@ -64,7 +64,7 @@ describe("ARPESExplorePage", () => {
 
     for (const plot of plots) {
       expect(plot.uuid).toBe(plots[0].uuid);
-      expect(plot.baseUrl).toBe("ws://localhost:3000/api/davidia");
+      expect(plot.baseUrl).toBe(`ws://${window.location.host}/api/davidia`);
     }
   });
 
