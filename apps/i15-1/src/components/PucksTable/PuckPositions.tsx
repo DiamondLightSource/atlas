@@ -1,7 +1,6 @@
 import PrecisionManufacturingIcon from "@mui/icons-material/PrecisionManufacturing";
 import { Box, useTheme } from "@mui/material";
 import { PuckBase, type PuckPositionOnTable } from "./PuckBase";
-import { useLocation } from "react-router-dom";
 import { useMemo } from "react";
 import { useGetContainers } from "./puckUtils";
 
@@ -30,7 +29,6 @@ const positionsOnTable: PuckPositionOnTable[] = [
 
 export function PuckPositions() {
   const theme = useTheme();
-  const location = useLocation();
 
   const { tableData } = useGetContainers();
 
