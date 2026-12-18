@@ -1,5 +1,4 @@
-import { useQuery, useMutation } from "@apollo/client/react";
-import type { TypedDocumentNode } from "@apollo/client";
+import { useMutation } from "@apollo/client/react";
 import {
   Button,
   Chip,
@@ -18,55 +17,20 @@ import {
   useMaterialReactTable,
   type MRT_ColumnDef,
 } from "material-react-table";
-import { getContainersForInstrumentQuery } from "../../graphql/getContainersForInstrumentQuery";
-import { addPuckToTableMutation } from "../../graphql/addPuckToTableMutation";
-import { removePuckFromTableMutation } from "../../graphql/removePuckFromTableMutation";
-import type {
-  GetContainersForInstrumentQuery,
-  GetContainersForInstrumentQueryVariables,
-} from "../../graphql/getContainersForInstrumentQuery.generated";
-import type {
-  AddPuckToTableMutation,
-  AddPuckToTableMutationVariables,
-} from "../../graphql/addPuckToTableMutation.generated";
-import type {
-  RemovePuckFromTableMutation,
-  RemovePuckFromTableMutationVariables,
-} from "../../graphql/removePuckFromTableMutation.generated";
-
-type PuckTableData = {
-  id: string;
-  name: string;
-  session: string;
-  parentPosition: number | null;
-  status: PuckMountStatus;
-};
-
-type PuckMountStatus = "Mounted" | "Unmounted";
+import {
+  ADD_PUCK_TO_TABLE,
+  GET_CONTAINERS,
+  REMOVE_PUCK_FROM_TABLE,
+  ROBOT_TABLE_NAME,
+  useGetContainers,
+  type PuckMountStatus,
+  type PuckTableData,
+} from "./puckUtils";
 
 const CHIP_COLOR_MAP = {
   Mounted: "success",
   Unmounted: "info",
 } satisfies Record<PuckMountStatus, ChipProps["color"]>;
-
-const GET_CONTAINERS: TypedDocumentNode<
-  GetContainersForInstrumentQuery,
-  GetContainersForInstrumentQueryVariables
-> = getContainersForInstrumentQuery;
-
-const ADD_PUCK_TO_TABLE: TypedDocumentNode<
-  AddPuckToTableMutation,
-  AddPuckToTableMutationVariables
-> = addPuckToTableMutation;
-
-const REMOVE_PUCK_FROM_TABLE: TypedDocumentNode<
-  RemovePuckFromTableMutation,
-  RemovePuckFromTableMutationVariables
-> = removePuckFromTableMutation;
-
-export const ROBOT_TABLE_NAME = "i15-1 robot table";
-const INSTRUMENT_KEY = "I15-1";
-const PUCK_CONTAINER_TYPE = "i15-1 puck";
 
 export function PucksTable() {
   const location = useLocation();
@@ -74,13 +38,7 @@ export function PucksTable() {
     Record<string, number | null>
   >({});
 
-  const { data, loading, error } = useQuery(GET_CONTAINERS, {
-    variables: {
-      instrumentKeys: [INSTRUMENT_KEY],
-    },
-    fetchPolicy: "cache-and-network",
-    context: { pathname: location.pathname },
-  });
+  const { data, loading, error, tableData } = useGetContainers();
 
   const [mountPuck] = useMutation(ADD_PUCK_TO_TABLE, {
     refetchQueries: [GET_CONTAINERS],
@@ -91,22 +49,6 @@ export function PucksTable() {
     refetchQueries: [GET_CONTAINERS],
     context: { pathname: location.pathname },
   });
-
-  const tableData = useMemo<PuckTableData[]>(() => {
-    const edges = data?.containers.edges ?? [];
-
-    return edges
-      .filter((edge) => edge.node.type.name === PUCK_CONTAINER_TYPE)
-      .map((edge) => ({
-        id: String(edge.node.id),
-        name: edge.node.name,
-        session:
-          edge.node.instrumentSessions[0]?.instrumentSessionReference ?? "",
-        parentPosition: edge.node.positionInParent?.position ?? null,
-        status:
-          edge.node.parent?.name === ROBOT_TABLE_NAME ? "Mounted" : "Unmounted",
-      }));
-  }, [data]);
 
   const { robotTableId, positionOptions } = useMemo(() => {
     const edges = data?.containers.edges ?? [];
@@ -185,7 +127,13 @@ export function PucksTable() {
                     <em>Assign</em>
                   </MenuItem>
                   {positionOptions.map((position) => (
-                    <MenuItem key={position} value={position} disabled={Object.values(selectedPositions).includes(position)}>
+                    <MenuItem
+                      key={position}
+                      value={position}
+                      disabled={Object.values(selectedPositions).includes(
+                        position,
+                      )}
+                    >
                       {position}
                     </MenuItem>
                   ))}

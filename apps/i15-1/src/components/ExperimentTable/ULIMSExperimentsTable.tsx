@@ -18,7 +18,7 @@ import type {
   GetSessionPlaylistQuery,
 } from "../../graphql/getSessionPlaylistQuery.generated";
 import type { ExperimentDefinition, Sample } from "../../../generated/queue";
-import { ROBOT_TABLE_NAME } from "../PucksTable/PucksTable";
+import { ROBOT_TABLE_NAME } from "../PucksTable/puckUtils";
 import { diamondFillParentTableProps } from "../diamondTableProps";
 import { visitTextToVisit } from "@atlas/app-shell";
 import { useInstrumentSession } from "@atlas/instrument-session";
