@@ -33,7 +33,12 @@ export function InstrumentSessionView() {
     setAnchorEl(null);
   };
 
-  if (!instrumentSessionList || instrumentSessionList.length <= 1) {
+  const nothingToChoose =
+    !instrumentSessionList ||
+    instrumentSessionList.length === 0 ||
+    (instrumentSessionList.length === 1 && instrumentSession !== null);
+
+  if (nothingToChoose) {
     const tooltip = loading
       ? "Loading sessions..."
       : error

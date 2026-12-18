@@ -72,6 +72,22 @@ describe("InstrumentSessionView", () => {
     );
   });
 
+  it("offers the only available session when it isn't selected", async () => {
+    const { setInstrumentSession } = mockSessions({
+      instrumentSessionList: ["cm54321-1"],
+    });
+
+    render(<InstrumentSessionView />);
+
+    expect(screen.getByTestId("session-input-button")).toHaveTextContent(
+      "Select Session",
+    );
+    const user = userEvent.setup();
+    await user.click(screen.getByTestId("session-input-button"));
+    await user.click(screen.getByRole("menuitem", { name: "cm54321-1" }));
+    expect(setInstrumentSession).toHaveBeenCalledWith("cm54321-1");
+  });
+
   it("lists the available sessions, marking the current one", async () => {
     mockSessions({
       instrumentSession: "cm567-8",
