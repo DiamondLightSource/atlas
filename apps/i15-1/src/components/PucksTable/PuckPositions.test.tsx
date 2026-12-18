@@ -17,46 +17,6 @@ vi.mock("@apollo/client/react", async (importOriginal) => {
 const mockedUseQuery = apollo.useQuery as unknown as Mock;
 const mockedUseMutation = apollo.useMutation as unknown as Mock;
 
-function getOperationName(document: unknown): string | undefined {
-  if (!document || typeof document !== "object") {
-    return undefined;
-  }
-
-  const definitions = (
-    document as {
-      definitions?: Array<{
-        kind?: string;
-        name?: { value?: string };
-      }>;
-    }
-  ).definitions;
-
-  const operationDefinition = definitions?.find(
-    (definition) => definition.kind === "OperationDefinition",
-  );
-
-  return operationDefinition?.name?.value;
-}
-
-function setupMutationFixture(operationNames: string[]) {
-  const byOperation = Object.fromEntries(
-    operationNames.map((name) => [name, vi.fn()]),
-  ) as Record<string, Mock>;
-  const fallbackMutate = vi.fn();
-
-  mockedUseMutation.mockImplementation((document: unknown) => {
-    const operationName = getOperationName(document);
-
-    if (operationName && byOperation[operationName]) {
-      return [byOperation[operationName], { loading: false }];
-    }
-
-    return [fallbackMutate, { loading: false }];
-  });
-
-  return { byOperation, fallbackMutate };
-}
-
 const mockContainersData = {
   containers: {
     edges: [
