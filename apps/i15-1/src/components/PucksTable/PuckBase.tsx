@@ -20,6 +20,7 @@ export function PuckBase(props: PuckPositionOnTable) {
   return (
     <Box sx={{ gridColumn: props.column, gridRow: props.row }}>
       <Chip
+        data-testid="puck-position-chip"
         label={props.puckPosition.toString()}
         disabled={props.isDisabled}
         color={color}
