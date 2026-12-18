@@ -41,6 +41,7 @@
 /apps/p48/                          @diamondlightsource/ui-ux @diamondlightsource/atlas-core
 /apps/p99/                          @diamondlightsource/developers-mmg
 /apps/visr/                         @diamondlightsource/visr @diamondlightsource/ui-ux
+/apps/p51/                          @diamondlightsource/developers-spectroscopy
 
 # -----------------------------------------------------------------------------
 # Packages

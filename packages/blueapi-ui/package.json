@@ -11,14 +11,16 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@atlas/app-shell": "workspace:*",
     "@atlas/blueapi": "workspace:*",
     "@atlas/blueapi-query": "workspace:*",
+    "@atlas/instrument-session": "workspace:*",
     "@jsonforms/core": "3.6.0",
     "@jsonforms/material-renderers": "3.6.0",
     "@jsonforms/react": "3.6.0",
     "lucide-react": "^1.46.0",
-    "react-error-boundary": "^6.0.0"
+    "react-error-boundary": "^6.0.0",
+    "react-relay": "catalog:",
+    "relay-runtime": "catalog:"
   },
   "devDependencies": {
     "@atlas/vitest-conf": "workspace:*",
