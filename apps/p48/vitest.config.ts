@@ -1,6 +1,16 @@
-import { defineConfig } from "vitest/config";
+import { defineConfig, mergeConfig } from "vitest/config";
 import baseConfig from "@atlas/vitest-conf/vitest.config";
 
-export default defineConfig({
-  ...baseConfig,
-});
+export default mergeConfig(
+  baseConfig,
+  defineConfig({
+    test: {
+      server: {
+        deps: {
+          // css import
+          inline: ["@diamondlightsource/davidia"],
+        },
+      },
+    },
+  }),
+);

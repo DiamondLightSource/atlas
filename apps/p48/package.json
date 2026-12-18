@@ -13,6 +13,7 @@
   "dependencies": {
     "@atlas/app-shell": "workspace:*",
     "@atlas/auth": "workspace:*",
+    "@diamondlightsource/davidia": "1.3.1-rc.3",
     "@diamondlightsource/sci-react-ui": "catalog:",
     "@emotion/react": "catalog:",
     "@emotion/styled": "catalog:",
@@ -20,14 +21,18 @@
     "@jupyterlab/services": "^7.5.11",
     "@mui/material": "catalog:",
     "lucide-react": "^1.60.0",
+    "ndarray": "~1.0.19",
     "react": "catalog:",
     "react-dom": "catalog:",
     "react-relay": "catalog:",
     "react-router-dom": "catalog:",
-    "relay-runtime": "catalog:"
+    "react-toastify": "^11.2.0",
+    "relay-runtime": "catalog:",
+    "three": "0.182.0"
   },
   "devDependencies": {
     "@atlas/vitest-conf": "workspace:*",
+    "@types/ndarray": "^1.0.14",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "eslint-plugin-react-hooks": "^5.2.0",

@@ -1,7 +1,8 @@
 import { type SectionGroup, createRouter } from "@atlas/app-shell";
-import { LucideLayoutDashboard } from "lucide-react";
+import { LucideChartSpline, LucideLayoutDashboard } from "lucide-react";
 import { Dashboard } from "./Dashboard";
 import { Console } from "./Console";
+import { ARPESExplorePage } from "./ARPES/ARPESExplorePage";
 
 const navigation: SectionGroup[] = [
   {
@@ -14,6 +15,19 @@ const navigation: SectionGroup[] = [
           {
             name: "Dashboard",
             element: <Dashboard />,
+          },
+        ],
+      },
+      {
+        name: "ARPES",
+        icon: <LucideChartSpline />,
+        path: "arpes",
+        isProtected: true,
+        pages: [
+          {
+            name: "Explore",
+            path: "explore",
+            element: <ARPESExplorePage />,
           },
         ],
       },
