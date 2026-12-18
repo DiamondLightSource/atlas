@@ -1,5 +1,10 @@
 import ndarray from "ndarray";
-import { centredRange, exploreConfig, explorePlotIds } from "./exploreConfig";
+import {
+  centredRange,
+  exploreConfig,
+  explorePlotIds,
+  PLOT_NAMES,
+} from "./exploreConfig";
 
 describe("centredRange", () => {
   it("covers the given fraction of the range, centred", () => {
@@ -20,14 +25,18 @@ describe("centredRange", () => {
 });
 
 describe("explorePlotIds", () => {
-  it("names the plots with the given prefix", () => {
-    expect(explorePlotIds("explore-abc-")).toEqual({
-      energyMap: "explore-abc-plot_0",
-      detectorImage: "explore-abc-plot_1",
-      mdc: "explore-abc-dep_plot_1_vertical",
-      edc: "explore-abc-dep_plot_1_horizontal",
-      intersection: "explore-abc-dep_plot_1_intersection",
-    });
+  it("prefixes each plot name", () => {
+    const ids = explorePlotIds("explore-abc-");
+
+    for (const [key, name] of Object.entries(PLOT_NAMES)) {
+      expect(ids[key as keyof typeof PLOT_NAMES]).toBe(`explore-abc-${name}`);
+    }
+  });
+
+  it("gives each plot a different id", () => {
+    const ids = Object.values(explorePlotIds("p-"));
+
+    expect(new Set(ids).size).toBe(ids.length);
   });
 });
 

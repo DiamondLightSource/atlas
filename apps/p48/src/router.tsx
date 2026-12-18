@@ -1,5 +1,6 @@
 import { type SectionGroup, createRouter } from "@atlas/app-shell";
-import { LucideChartSpline } from "lucide-react";
+import { LucideChartSpline, LucideLayoutDashboard } from "lucide-react";
+import { Dashboard } from "./Dashboard";
 import { Console } from "./Console";
 import { ARPESExplorePage } from "./ARPES/ARPESExplorePage";
 
@@ -7,12 +8,21 @@ const navigation: SectionGroup[] = [
   {
     sections: [
       {
+        name: "Dashboard",
+        icon: <LucideLayoutDashboard />,
+        path: "dashboard",
+        pages: [
+          {
+            name: "Dashboard",
+            element: <Dashboard />,
+          },
+        ],
+      },
+      {
         name: "ARPES",
         icon: <LucideChartSpline />,
         path: "arpes",
         isProtected: true,
-        // the index redirects here, so redirecting away would loop
-        authRedirect: false,
         pages: [
           {
             name: "Explore",

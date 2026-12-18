@@ -8,7 +8,7 @@ export default mergeConfig(
       server: {
         deps: {
           // css import
-          inline: ["@diamondlightsource/davidia", "@h5web/lib"],
+          inline: ["@diamondlightsource/davidia"],
         },
       },
     },

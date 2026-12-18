@@ -19,12 +19,7 @@ export function toNavItemGroups(
   return routerProps.navigation.map((group) => ({
     name: group.name,
     navItems: group.sections
-      .filter(
-        (section) =>
-          isAuthenticated ||
-          !section.isProtected ||
-          section.authRedirect === false,
-      )
+      .filter((section) => isAuthenticated || !section.isProtected)
       .map((section) => ({
         label: section.name,
         icon: section.icon,

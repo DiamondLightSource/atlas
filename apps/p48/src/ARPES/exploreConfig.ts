@@ -35,15 +35,27 @@ const COLOURS = {
   angle: "#2979ff",
 };
 
-/** Plot ids for one page. The server gives plots starting with "explore-" their own baton (DVD_BATON_FREE_PREFIX). */
+/**
+ * Names of the plots on the page. The davidia server doesn't interpret these, so any
+ * unique names work; only the prefix matters to it (see {@link explorePlotIds}).
+ */
+export const PLOT_NAMES = {
+  energyMap: "energy-map",
+  detectorImage: "detector-image",
+  edc: "edc",
+  mdc: "mdc",
+  intersection: "intersection",
+} as const;
+
+/**
+ * Plot ids for one page: {@link PLOT_NAMES} with `prefix` prepended. A davidia server
+ * run with `DVD_BATON_FREE_PREFIX=explore-` gives plots whose ids start with "explore-"
+ * their own baton, so each browser tab can edit its own selections.
+ */
 export function explorePlotIds(prefix: string) {
-  return {
-    energyMap: `${prefix}plot_0`,
-    detectorImage: `${prefix}plot_1`,
-    mdc: `${prefix}dep_plot_1_vertical`,
-    edc: `${prefix}dep_plot_1_horizontal`,
-    intersection: `${prefix}dep_plot_1_intersection`,
-  };
+  return Object.fromEntries(
+    Object.entries(PLOT_NAMES).map(([key, name]) => [key, prefix + name]),
+  ) as Record<keyof typeof PLOT_NAMES, string>;
 }
 
 type PlotIds = ReturnType<typeof explorePlotIds>;
@@ -116,6 +128,10 @@ export function exploreConfig(ids: PlotIds) {
   };
 }
 
+/**
+ * The range covering `fraction` of the span of the finite values in `data`, centred
+ * on the middle of that span, or null if `data` has no finite values.
+ */
 export function centredRange(
   data: ArrayLike<number>,
   fraction = SELECTION_FRACTION,
@@ -134,6 +150,12 @@ export function centredRange(
   return { start: min + (max - min - length) / 2, length };
 }
 
+/**
+ * An axial selection along `dimension`, covering {@link SELECTION_FRACTION} of the
+ * axis values and centred on them, or null if there are no finite axis values.
+ * Its id is `name`, so reloading the page replaces the selection on the server
+ * instead of adding another one.
+ */
 function centredSelection(
   axisValues: { data: ArrayLike<number> } | undefined,
   dimension: 0 | 1,
