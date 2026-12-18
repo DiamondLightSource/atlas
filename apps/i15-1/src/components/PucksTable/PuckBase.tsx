@@ -6,14 +6,11 @@ export type PuckPositionOnTable = {
   puckPosition: number;
   row: string;
   column: string;
-};
-
-export type PuckProps = PuckPositionOnTable & {
   isMounted?: boolean;
   isDisabled?: boolean;
 };
 
-export function PuckBase(props: PuckProps) {
+export function PuckBase(props: PuckPositionOnTable) {
   let color: PuckStateColor;
   if (props.isMounted !== undefined && props.isMounted === true) {
     color = "success";

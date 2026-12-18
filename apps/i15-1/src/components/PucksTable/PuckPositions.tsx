@@ -1,18 +1,11 @@
 import PrecisionManufacturingIcon from "@mui/icons-material/PrecisionManufacturing";
 import { Box, useTheme } from "@mui/material";
-import { PuckBase, type PuckProps } from "./PuckBase";
-import { useQuery } from "@apollo/client/react";
+import { PuckBase, type PuckPositionOnTable } from "./PuckBase";
 import { useLocation } from "react-router-dom";
 import { useMemo } from "react";
-import {
-  GET_CONTAINERS,
-  INSTRUMENT_KEY,
-  PUCK_CONTAINER_TYPE,
-  ROBOT_TABLE_NAME,
-  type PuckTableData,
-} from "./puckUtils";
+import { useGetContainers } from "./puckUtils";
 
-const positionsOnTable: PuckProps[] = [
+const positionsOnTable: PuckPositionOnTable[] = [
   { puckPosition: 1, row: "1", column: "1" },
   { puckPosition: 2, row: "1", column: "2" },
   { puckPosition: 3, row: "1", column: "3" },
@@ -35,43 +28,18 @@ const positionsOnTable: PuckProps[] = [
   { puckPosition: 20, row: "5", column: "5" },
 ];
 
-
 export function PuckPositions() {
   const theme = useTheme();
   const location = useLocation();
 
-  const { data } = useQuery(GET_CONTAINERS, {
-    variables: {
-      instrumentKeys: [INSTRUMENT_KEY],
-    },
-    fetchPolicy: "cache-and-network",
-    context: { pathname: location.pathname },
-    pollInterval: 5000, // Ok, this needed to poll, maybe refetch better though?
-  });
+  const { tableData } = useGetContainers();
 
-  const tableData = useMemo<PuckTableData[]>(() => {
-    const edges = data?.containers.edges ?? [];
-
-    return edges
-      .filter((edge) => edge.node.type.name === PUCK_CONTAINER_TYPE)
-      .map((edge) => ({
-        id: String(edge.node.id),
-        name: edge.node.name,
-        session:
-          edge.node.instrumentSessions[0]?.instrumentSessionReference ?? "",
-        parentPosition: edge.node.positionInParent?.position ?? null,
-        status:
-          edge.node.parent?.name === ROBOT_TABLE_NAME ? "Mounted" : "Unmounted",
-      }));
-  }, [data]);
-
-  const pucks = useMemo<PuckProps[]>(() => {
+  const pucks = useMemo<PuckPositionOnTable[]>(() => {
     return positionsOnTable.map((pos) => ({
       ...pos,
       isMounted: tableData.some(
         (row) =>
-          row.status === "Mounted" &&
-          row.parentPosition === pos.puckPosition
+          row.status === "Mounted" && row.parentPosition === pos.puckPosition,
       ),
     }));
   }, [tableData]);

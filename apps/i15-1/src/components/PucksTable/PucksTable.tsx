@@ -1,4 +1,4 @@
-import { useQuery, useMutation } from "@apollo/client/react";
+import { useMutation } from "@apollo/client/react";
 import {
   Button,
   Chip,
@@ -24,16 +24,10 @@ import {
   PUCK_CONTAINER_TYPE,
   REMOVE_PUCK_FROM_TABLE,
   ROBOT_TABLE_NAME,
+  useGetContainers,
   type PuckMountStatus,
+  type PuckTableData,
 } from "./puckUtils";
-
-type PuckTableData = {
-  id: string;
-  name: string;
-  session: string;
-  parentPosition: number | null;
-  status: PuckMountStatus;
-};
 
 const CHIP_COLOR_MAP = {
   Mounted: "success",
@@ -46,13 +40,7 @@ export function PucksTable() {
     Record<string, number | null>
   >({});
 
-  const { data, loading, error } = useQuery(GET_CONTAINERS, {
-    variables: {
-      instrumentKeys: [INSTRUMENT_KEY],
-    },
-    fetchPolicy: "cache-and-network",
-    context: { pathname: location.pathname },
-  });
+  const { data, loading, error, tableData } = useGetContainers();
 
   const [mountPuck] = useMutation(ADD_PUCK_TO_TABLE, {
     refetchQueries: [GET_CONTAINERS],
@@ -63,22 +51,6 @@ export function PucksTable() {
     refetchQueries: [GET_CONTAINERS],
     context: { pathname: location.pathname },
   });
-
-  const tableData = useMemo<PuckTableData[]>(() => {
-    const edges = data?.containers.edges ?? [];
-
-    return edges
-      .filter((edge) => edge.node.type.name === PUCK_CONTAINER_TYPE)
-      .map((edge) => ({
-        id: String(edge.node.id),
-        name: edge.node.name,
-        session:
-          edge.node.instrumentSessions[0]?.instrumentSessionReference ?? "",
-        parentPosition: edge.node.positionInParent?.position ?? null,
-        status:
-          edge.node.parent?.name === ROBOT_TABLE_NAME ? "Mounted" : "Unmounted",
-      }));
-  }, [data]);
 
   const { robotTableId, positionOptions } = useMemo(() => {
     const edges = data?.containers.edges ?? [];
