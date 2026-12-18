@@ -112,9 +112,15 @@ importers:
       '@atlas/blueapi-ui':
         specifier: workspace:*
         version: link:../../packages/blueapi-ui
+      '@atlas/instrument-session':
+        specifier: workspace:*
+        version: link:../../packages/instrument-session
       '@atlas/pvws-config':
         specifier: workspace:*
         version: link:../../packages/pvws-config
+      '@atlas/supergraph':
+        specifier: workspace:*
+        version: link:../../packages/supergraph
       '@diamondlightsource/cs-web-lib':
         specifier: 'catalog:'
         version: 0.11.3(7c42cc6c103df68b8a62555c92b53b81)
@@ -145,9 +151,15 @@ importers:
       react-redux:
         specifier: ^7.2.9
         version: 7.2.9(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      react-relay:
+        specifier: 'catalog:'
+        version: 20.1.1(react@18.3.1)
       react-router-dom:
         specifier: 'catalog:'
         version: 7.18.7(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      relay-runtime:
+        specifier: 'catalog:'
+        version: 20.1.1
     devDependencies:
       '@atlas/vitest-conf':
         specifier: workspace:*
@@ -161,6 +173,12 @@ importers:
       '@types/react-redux':
         specifier: 7.1.34
         version: 7.1.34
+      '@types/react-relay':
+        specifier: ^18.2.1
+        version: 18.2.1
+      '@types/relay-runtime':
+        specifier: 20.1.1
+        version: 20.1.1
       '@vitejs/plugin-react-swc':
         specifier: ^3.11.0
         version: 3.11.0(vite@7.3.8(@types/node@25.9.12)(jiti@2.7.0)(yaml@2.9.1))
@@ -206,6 +224,9 @@ importers:
       '@atlas/blueapi-ui':
         specifier: workspace:*
         version: link:../../packages/blueapi-ui
+      '@atlas/instrument-session':
+        specifier: workspace:*
+        version: link:../../packages/instrument-session
       '@atlas/supergraph':
         specifier: workspace:*
         version: link:../../packages/supergraph
@@ -315,9 +336,15 @@ importers:
       '@atlas/blueapi-ui':
         specifier: workspace:*
         version: link:../../packages/blueapi-ui
+      '@atlas/instrument-session':
+        specifier: workspace:*
+        version: link:../../packages/instrument-session
       '@atlas/pvws-config':
         specifier: workspace:*
         version: link:../../packages/pvws-config
+      '@atlas/supergraph':
+        specifier: workspace:*
+        version: link:../../packages/supergraph
       '@diamondlightsource/cs-web-lib':
         specifier: 'catalog:'
         version: 0.11.3(7c42cc6c103df68b8a62555c92b53b81)
@@ -366,9 +393,15 @@ importers:
       react-redux:
         specifier: ^7.2.9
         version: 7.2.9(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      react-relay:
+        specifier: 'catalog:'
+        version: 20.1.1(react@18.3.1)
       react-router-dom:
         specifier: 'catalog:'
         version: 7.18.7(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      relay-runtime:
+        specifier: 'catalog:'
+        version: 20.1.1
     devDependencies:
       '@atlas/vitest-conf':
         specifier: workspace:*
@@ -394,6 +427,9 @@ importers:
       '@types/react-redux':
         specifier: 7.1.34
         version: 7.1.34
+      '@types/react-relay':
+        specifier: ^18.2.1
+        version: 18.2.1
       '@vitejs/plugin-react-swc':
         specifier: ^3.11.0
         version: 3.11.0(vite@7.3.8(@types/node@25.9.12)(jiti@2.7.0)(yaml@2.9.1))
@@ -433,6 +469,9 @@ importers:
       '@atlas/auth':
         specifier: workspace:*
         version: link:../../packages/auth
+      '@atlas/instrument-session':
+        specifier: workspace:*
+        version: link:../../packages/instrument-session
       '@diamondlightsource/sci-react-ui':
         specifier: 'catalog:'
         version: 0.8.0(@emotion/react@11.14.0(@types/react@18.3.32)(react@18.3.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@18.3.32)(react@18.3.1))(@types/react@18.3.32)(react@18.3.1))(@jsonforms/core@3.6.0)(@jsonforms/material-renderers@3.6.0(f21514a190110654828ba743233baf20))(@jsonforms/react@3.6.0(@jsonforms/core@3.6.0)(react@18.3.1))(@mui/icons-material@7.3.11(@mui/material@7.3.11(@emotion/react@11.14.0(@types/react@18.3.32)(react@18.3.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@18.3.32)(react@18.3.1))(@types/react@18.3.32)(react@18.3.1))(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.32)(react@18.3.1))(@mui/material@7.3.11(@emotion/react@11.14.0(@types/react@18.3.32)(react@18.3.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@18.3.32)(react@18.3.1))(@types/react@18.3.32)(react@18.3.1))(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-icons@5.7.0(react@18.3.1))(react@18.3.1)
@@ -457,9 +496,15 @@ importers:
       react-dom:
         specifier: 'catalog:'
         version: 18.3.1(react@18.3.1)
+      react-relay:
+        specifier: 'catalog:'
+        version: 20.1.1(react@18.3.1)
       react-router-dom:
         specifier: 'catalog:'
         version: 7.18.7(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      relay-runtime:
+        specifier: 'catalog:'
+        version: 20.1.1
     devDependencies:
       '@atlas/vitest-conf':
         specifier: workspace:*
@@ -503,6 +548,9 @@ importers:
       '@atlas/blueapi-ui':
         specifier: workspace:*
         version: link:../../packages/blueapi-ui
+      '@atlas/instrument-session':
+        specifier: workspace:*
+        version: link:../../packages/instrument-session
       '@atlas/supergraph':
         specifier: workspace:*
         version: link:../../packages/supergraph
@@ -597,6 +645,9 @@ importers:
       '@atlas/blueapi-query':
         specifier: workspace:*
         version: link:../../packages/blueapi-query
+      '@atlas/instrument-session':
+        specifier: workspace:*
+        version: link:../../packages/instrument-session
       '@atlas/supergraph':
         specifier: workspace:*
         version: link:../../packages/supergraph
@@ -718,6 +769,9 @@ importers:
       '@atlas/blueapi-ui':
         specifier: workspace:*
         version: link:../../packages/blueapi-ui
+      '@atlas/instrument-session':
+        specifier: workspace:*
+        version: link:../../packages/instrument-session
       '@atlas/supergraph':
         specifier: workspace:*
         version: link:../../packages/supergraph
@@ -860,6 +914,9 @@ importers:
       '@atlas/auth':
         specifier: workspace:*
         version: link:../auth
+      '@atlas/instrument-session':
+        specifier: workspace:*
+        version: link:../instrument-session
       '@mui/icons-material':
         specifier: ^7.0.0
         version: 7.3.11(@mui/material@7.3.11(@emotion/react@11.14.0(@types/react@18.3.32)(react@18.3.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@18.3.32)(react@18.3.1))(@types/react@18.3.32)(react@18.3.1))(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.32)(react@18.3.1)
@@ -869,6 +926,12 @@ importers:
       react-icons:
         specifier: ^5.3.0
         version: 5.7.0(react@18.3.1)
+      react-relay:
+        specifier: 'catalog:'
+        version: 20.1.1(react@18.3.1)
+      relay-runtime:
+        specifier: 'catalog:'
+        version: 20.1.1
     devDependencies:
       '@atlas/vitest-conf':
         specifier: workspace:*
@@ -953,15 +1016,15 @@ importers:
 
   packages/blueapi-ui:
     dependencies:
-      '@atlas/app-shell':
-        specifier: workspace:*
-        version: link:../app-shell
       '@atlas/blueapi':
         specifier: workspace:*
         version: link:../blueapi
       '@atlas/blueapi-query':
         specifier: workspace:*
         version: link:../blueapi-query
+      '@atlas/instrument-session':
+        specifier: workspace:*
+        version: link:../instrument-session
       '@jsonforms/core':
         specifier: 3.6.0
         version: 3.6.0
@@ -977,6 +1040,12 @@ importers:
       react-error-boundary:
         specifier: ^6.0.0
         version: 6.1.6(@types/react@18.3.32)(react@18.3.1)
+      react-relay:
+        specifier: 'catalog:'
+        version: 20.1.1(react@18.3.1)
+      relay-runtime:
+        specifier: 'catalog:'
+        version: 20.1.1
     devDependencies:
       '@atlas/vitest-conf':
         specifier: workspace:*
@@ -998,6 +1067,46 @@ importers:
         version: 7.18.7(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       vitest:
         specifier: 'catalog:'
+        version: 5.1.2(@types/node@25.9.12)(@vitest/coverage-v8@5.1.2)(jsdom@26.1.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(msw@3.0.8(@types/node@25.9.12)(graphql@16.15.0)(typescript@7.0.2)(vite@7.3.8(@types/node@25.9.12)(jiti@2.7.0)(yaml@2.9.1)))(vite@7.3.8(@types/node@25.9.12)(jiti@2.7.0)(yaml@2.9.1))
+
+  packages/instrument-session:
+    dependencies:
+      '@atlas/auth':
+        specifier: workspace:*
+        version: link:../auth
+      react:
+        specifier: 'catalog:'
+        version: 18.3.1
+    devDependencies:
+      '@atlas/vitest-conf':
+        specifier: workspace:*
+        version: link:../vitest-conf
+      '@types/react':
+        specifier: ^18.3.1
+        version: 18.3.32
+      '@types/react-relay':
+        specifier: ^18.2.1
+        version: 18.2.1
+      '@types/relay-runtime':
+        specifier: 20.1.1
+        version: 20.1.1
+      '@types/relay-test-utils':
+        specifier: ^19.0.0
+        version: 19.0.0
+      react-relay:
+        specifier: ^20.1.1
+        version: 20.1.1(react@18.3.1)
+      relay-compiler:
+        specifier: ^20.1.1
+        version: 20.1.1
+      relay-runtime:
+        specifier: ^20.1.1
+        version: 20.1.1
+      relay-test-utils:
+        specifier: ^21.0.1
+        version: 21.0.1
+      vitest:
+        specifier: '*'
         version: 5.1.2(@types/node@25.9.12)(@vitest/coverage-v8@5.1.2)(jsdom@26.1.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(msw@3.0.8(@types/node@25.9.12)(graphql@16.15.0)(typescript@7.0.2)(vite@7.3.8(@types/node@25.9.12)(jiti@2.7.0)(yaml@2.9.1)))(vite@7.3.8(@types/node@25.9.12)(jiti@2.7.0)(yaml@2.9.1))
 
   packages/pvws-config:
@@ -9250,7 +9359,7 @@ snapshots:
       obug: 3.0.0
       std-env: 4.3.0
       tinyrainbow: 3.2.0
-      vitest: 5.1.2(@types/node@25.9.12)(@vitest/coverage-v8@5.1.2)(jsdom@26.1.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(msw@2.15.0(@types/node@25.9.12)(typescript@7.0.2))(vite@7.3.8(@types/node@25.9.12)(jiti@2.7.0)(yaml@2.9.1))
+      vitest: 5.1.2(@types/node@25.9.12)(@vitest/coverage-v8@5.1.2)(jsdom@26.1.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(msw@3.0.8(@types/node@25.9.12)(graphql@16.15.0)(typescript@7.0.2)(vite@7.3.8(@types/node@25.9.12)(jiti@2.7.0)(yaml@2.9.1)))(vite@7.3.8(@types/node@25.9.12)(jiti@2.7.0)(yaml@2.9.1))
 
   '@vitest/istanbul-lib-coverage@2.1.1': {}
 
