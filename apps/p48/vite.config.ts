@@ -17,6 +17,12 @@ export default defineConfig({
   },
   server: {
     proxy: {
+      // A local tiled, used with VITE_USE_LOCAL=true
+      "/api/data": {
+        target: "http://localhost:8000",
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api\/data/, "/api/v1"),
+      },
       "/api/scripting": {
         target,
         ws: true,
