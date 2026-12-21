@@ -1,4 +1,10 @@
-import { useEffect, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useState,
+  type Dispatch,
+  type ReactNode,
+  type SetStateAction,
+} from "react";
 import {
   type MRT_Column,
   type MRT_Row,
@@ -41,20 +47,30 @@ const rowActionsCellSx = {
 // `onReorder` gets source-data indices. Give the table a stable `getRowId`,
 // spread `tableOptions` into it, merge `state`, `rowSx` and `toolbarSx` into its
 // own `state` and `sx`, and render `toggleButton` in the toolbar.
+//
+// Column visibility is owned here so the reorder columns can be forced on and
+// off. Pass `columnVisibility` and `onColumnVisibilityChange` to keep the
+// user's choices elsewhere (e.g. persisted).
 export function useRowReorder<TData extends MRT_RowData>({
   label,
   onReorder,
   isMovable = () => true,
+  columnVisibility: controlledColumnVisibility,
+  onColumnVisibilityChange,
 }: {
   label: string;
   onReorder: (fromIndex: number, toIndex: number) => void;
   isMovable?: (row: MRT_Row<TData>) => boolean;
+  columnVisibility?: MRT_VisibilityState;
+  onColumnVisibilityChange?: Dispatch<SetStateAction<MRT_VisibilityState>>;
 }) {
   const [isReordering, setIsReordering] = useState(false);
-  // Owned here so the reorder columns can be forced on and off
-  const [columnVisibility, setColumnVisibility] = useState<MRT_VisibilityState>(
-    {},
-  );
+  const [internalColumnVisibility, setInternalColumnVisibility] =
+    useState<MRT_VisibilityState>({});
+  const columnVisibility =
+    controlledColumnVisibility ?? internalColumnVisibility;
+  const setColumnVisibility =
+    onColumnVisibilityChange ?? setInternalColumnVisibility;
   const reorder = mrtRowReorderOptions(onReorder);
 
   // Rows that can't move can't take a drop either: the browser shows "not
