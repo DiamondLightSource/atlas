@@ -5,7 +5,11 @@
       "cache": false,
       "persistent": true
     },
+    "transit": {
+      "dependsOn": ["^transit"]
+    },
     "lint": {
+      "dependsOn": ["transit"],
       "inputs": ["src/**", "eslint.config.*", ".eslintrc.*"],
       "outputs": []
     },
@@ -14,9 +18,11 @@
       "outputs": ["dist/**"]
     },
     "test": {
+      "dependsOn": ["transit"],
       "inputs": ["src/**", "vitest.config.*"]
     },
     "coverage": {
+      "dependsOn": ["transit"],
       "inputs": ["src/**", "vitest.config.ts"],
       "outputs": ["coverage/**"]
     }
