@@ -4,7 +4,12 @@ import {
   Navigate,
   type RouteObject,
 } from "react-router-dom";
-import { TabbedPanel, type TabDescription } from "./TabbedRoute";
+import {
+  SavedTabRedirect,
+  savedTabStorageKey,
+  TabbedPanel,
+  type TabDescription,
+} from "./TabbedRoute";
 
 import type { ReactNode } from "react";
 import type React from "react";
@@ -53,6 +58,11 @@ export interface Section extends LabelledRoute {
 
   /** First one is default */
   pages: Page[];
+
+  /**
+   * Save the selected tab for the browser session,
+   * so navigating back to this section re-opens it */
+  persistTab?: boolean;
 }
 
 export interface Page extends LabelledRoute {
@@ -76,8 +86,15 @@ function childRoute(section: Section): RouteObject {
     };
   });
   const sectionPath = routePath(section);
+  const storageKey = section.persistTab
+    ? savedTabStorageKey(sectionPath)
+    : undefined;
   const rawElement = (
-    <TabbedPanel basePath={`/${sectionPath}`} tabs={tabbedPages} />
+    <TabbedPanel
+      basePath={`/${sectionPath}`}
+      tabs={tabbedPages}
+      storageKey={storageKey}
+    />
   );
   const element = section.isProtected ? (
     <AuthGuard element={rawElement} />
@@ -101,7 +118,11 @@ function childRoute(section: Section): RouteObject {
         ? [
             {
               index: true,
-              element: <Navigate to={firstTabPath} replace />,
+              element: storageKey ? (
+                <SavedTabRedirect tabs={tabbedPages} storageKey={storageKey} />
+              ) : (
+                <Navigate to={firstTabPath} replace />
+              ),
             },
           ]
         : []),
