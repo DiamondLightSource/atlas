@@ -12,6 +12,7 @@ vi.mock("@atlas/instrument-session", () => ({
 
 function mockSessions(context: Partial<InstrumentSessionContextType>) {
   const value: InstrumentSessionContextType = {
+    instrument: "I08-1",
     instrumentSession: null,
     setInstrumentSession: vi.fn(),
     instrumentSessionList: null,
