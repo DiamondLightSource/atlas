@@ -25,7 +25,7 @@ vi.mock("@diamondlightsource/davidia", async importOriginal => ({
   ),
 }));
 
-vi.mock("@atlas/app-shell", () => ({
+vi.mock("@atlas/instrument-session", () => ({
   useInstrumentSession: () => ({ instrumentSession: "cm12345-1" }),
 }));
 

@@ -1,9 +1,9 @@
 import { ThemeProvider } from "@diamondlightsource/sci-react-ui";
 import type { Theme } from "@mui/material";
 import type { ReactNode } from "react";
-import { InstrumentSessionProvider } from "@atlas/app-shell";
-import { AuthContextProvider, type AuthProvider } from "@atlas/auth";
-import { QueryClientProvider, type QueryClient } from "@tanstack/react-query";
+import { InstrumentSessionProvider } from "@atlas/instrument-session";
+import { AuthContextProvider } from "@atlas/auth";
+import { authProvider } from "./auth";
 
 type Props = {
   authProvider: AuthProvider;
@@ -22,7 +22,8 @@ export function AppProviders({
     <ThemeProvider theme={theme}>
       <AuthContextProvider provider={authProvider}>
         <InstrumentSessionProvider
-          sessionsList={[
+          instrument="P48"
+          sessions={[
             "cm44196-1",
             "cm44196-2",
             "cm44196-3",

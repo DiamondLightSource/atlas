@@ -16,6 +16,7 @@
     "@diamondlightsource/sci-react-ui": "catalog:",
     "@emotion/react": "catalog:",
     "@emotion/styled": "catalog:",
+    "@atlas/instrument-session": "workspace:*",
     "@jupyterlab/services": "^7.5.11",
     "@mui/material": "catalog:",
     "@tanstack/react-query": "catalog:",
@@ -23,7 +24,9 @@
     "lucide-react": "^1.60.0",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "react-router-dom": "catalog:"
+    "react-relay": "catalog:",
+    "react-router-dom": "catalog:",
+    "relay-runtime": "catalog:"
   },
   "devDependencies": {
     "@atlas/vitest-conf": "workspace:*",
