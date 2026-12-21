@@ -583,6 +583,61 @@ describe("ExperimentList", () => {
     ).toBeDisabled();
   });
 
+  it.each([
+    { loading: true, hasNextPage: true },
+    { loading: false, hasNextPage: true },
+    { loading: true, hasNextPage: false },
+  ])(
+    "disables 'Add all to queue' while more pages are loading (%j)",
+    ({ loading, hasNextPage }) => {
+      const mutateAsync = vi.fn();
+      mockedUseSubmitTask.mockReturnValue({ mutateAsync, isPending: false });
+      mockedUseQuery.mockReturnValue({
+        data: {
+          experiments: {
+            ...mockExperiments.experiments,
+            pageInfo: { hasNextPage, endCursor: "cursor-3" },
+          },
+        },
+        loading,
+        error: undefined,
+        fetchMore: vi.fn().mockReturnValue(new Promise(() => {})),
+      } as unknown as ReturnType<typeof apollo.useQuery>);
+
+      renderComponent();
+
+      const addButton = screen.getByRole("button", {
+        name: /add all to queue/i,
+      });
+      expect(addButton).toBeDisabled();
+      fireEvent.click(addButton);
+      expect(mutateAsync).not.toHaveBeenCalled();
+    },
+  );
+
+  it("re-enables 'Add all to queue' if fetching a further page fails", async () => {
+    mockedUseQuery.mockReturnValue({
+      data: {
+        experiments: {
+          ...mockExperiments.experiments,
+          pageInfo: { hasNextPage: true, endCursor: "cursor-3" },
+        },
+      },
+      loading: false,
+      error: undefined,
+      fetchMore: vi.fn().mockRejectedValue(new Error("Page fetch failed")),
+    } as unknown as ReturnType<typeof apollo.useQuery>);
+
+    renderComponent();
+
+    await waitFor(() =>
+      expect(
+        screen.getByRole("button", { name: /add all to queue/i }),
+      ).toBeEnabled(),
+    );
+    expect(screen.getByText(/Page fetch failed/i)).toBeInTheDocument();
+  });
+
   it("re-queries with new proposal/session when the instrument session changes", () => {
     mockedUseQuery.mockReturnValue({
       data: mockExperiments,

@@ -158,6 +158,10 @@ export function ExperimentList() {
   ]);
 
   const error = queryError ?? paginationError;
+  // True while any page is in flight, or between pages of the fetchMore loop
+  // (when `loading` briefly drops to false but more pages remain). Ignored on
+  // error so a failed page doesn't leave "Add all" disabled forever.
+  const stillPaginating = loading || (!!hasNextPage && !error);
   const experiments = data?.experiments?.edges || [];
 
   const typedExperiments = experiments as {
@@ -314,8 +318,12 @@ export function ExperimentList() {
             <Button
               variant="contained"
               startIcon={<QueueIcon />}
+              // Disabled until every page has loaded, otherwise "Add all"
+              // would only queue the rows fetched so far.
               disabled={
-                flatExperiments.length === 0 || submitTasksMutation.isPending
+                flatExperiments.length === 0 ||
+                stillPaginating ||
+                submitTasksMutation.isPending
               }
               onClick={async () => handleClick(selectedCount)}
             >
