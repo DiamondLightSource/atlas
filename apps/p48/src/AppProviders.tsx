@@ -2,8 +2,8 @@ import { ThemeProvider } from "@diamondlightsource/sci-react-ui";
 import type { Theme } from "@mui/material";
 import type { ReactNode } from "react";
 import { InstrumentSessionProvider } from "@atlas/instrument-session";
-import { AuthContextProvider } from "@atlas/auth";
-import { authProvider } from "./auth";
+import { AuthContextProvider, type AuthProvider } from "@atlas/auth";
+import { QueryClientProvider, type QueryClient } from "@tanstack/react-query";
 
 type Props = {
   authProvider: AuthProvider;

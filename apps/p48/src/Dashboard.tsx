@@ -1,4 +1,4 @@
-import { useInstrumentSession } from "@atlas/app-shell";
+import { useInstrumentSession } from "@atlas/instrument-session";
 import { useAuth } from "@atlas/auth";
 import { Box } from "@mui/material";
 import { LatestScan } from "./tiled/LatestScan";

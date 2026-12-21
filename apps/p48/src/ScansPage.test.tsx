@@ -1,8 +1,8 @@
-import { useInstrumentSession } from "@atlas/app-shell";
+import { useInstrumentSession } from "@atlas/instrument-session";
 import { render, screen } from "@atlas/vitest-conf";
 import { ScansPage } from "./ScansPage";
 
-vi.mock("@atlas/app-shell", () => ({ useInstrumentSession: vi.fn() }));
+vi.mock("@atlas/instrument-session", () => ({ useInstrumentSession: vi.fn() }));
 vi.mock("./tiled/ScanBrowser", () => ({
   ScanBrowser: ({ session }: { session: string }) => <p>Scans in {session}</p>,
 }));

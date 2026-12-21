@@ -1,4 +1,4 @@
-import { useInstrumentSession } from "@atlas/app-shell";
+import { useInstrumentSession } from "@atlas/instrument-session";
 import { Typography } from "@mui/material";
 import { ScanBrowser } from "./tiled/ScanBrowser";
 

@@ -1,9 +1,9 @@
-import { useInstrumentSession } from "@atlas/app-shell";
+import { useInstrumentSession } from "@atlas/instrument-session";
 import { useAuth } from "@atlas/auth";
 import { render, screen } from "@atlas/vitest-conf";
 import { Dashboard } from "./Dashboard";
 
-vi.mock("@atlas/app-shell", () => ({ useInstrumentSession: vi.fn() }));
+vi.mock("@atlas/instrument-session", () => ({ useInstrumentSession: vi.fn() }));
 vi.mock("@atlas/auth", () => ({ useAuth: vi.fn() }));
 vi.mock("./tiled/LatestScan", () => ({
   LatestScan: ({ session }: { session: string }) => <p>Latest in {session}</p>,
