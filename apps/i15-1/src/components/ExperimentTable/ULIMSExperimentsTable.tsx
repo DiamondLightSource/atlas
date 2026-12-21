@@ -23,6 +23,7 @@ import { diamondFillParentTableProps } from "../diamondTableProps";
 import { visitTextToVisit } from "@atlas/app-shell";
 import { useInstrumentSession } from "@atlas/instrument-session";
 import { FeedbackSnackbar, type SeverityLevel } from "@atlas/blueapi-ui";
+import { usePersistentTableState } from "../../hooks/usePersistentTableState";
 
 export type ExperimentDefinitionData = {
   q_max: number;
@@ -201,21 +202,25 @@ export function ExperimentList() {
   const [msg, setMsg] = useState<string>("");
   const [severity, setSeverity] = useState<SeverityLevel>("info");
 
+  // Kept so filters, hidden columns etc. survive switching views. Row
+  // selection isn't kept, so nothing is queued that the user can't see chosen.
+  const tableState = usePersistentTableState("i15-1:playlist", {
+    pageSize: 25,
+    columnVisibility: {
+      capillary: false,
+      frames: false,
+      rampRate: false,
+      settleTime: false,
+    },
+  });
+
   const table = useMaterialReactTable({
     columns,
     data: flatExperiments,
     ...diamondFillParentTableProps,
     enableColumnResizing: true,
     layoutMode: "grid", // Because enabling column resizing automatically makes this default to "grid-no-grow"
-    initialState: {
-      pagination: { pageIndex: 0, pageSize: 25 },
-      columnVisibility: {
-        capillary: false,
-        frames: false,
-        rampRate: false,
-        settleTime: false,
-      },
-    },
+    ...tableState.handlers,
     enableColumnOrdering: true,
     enableColumnDragging: false,
     enableRowOrdering: false,
@@ -327,6 +332,7 @@ export function ExperimentList() {
     },
 
     state: {
+      ...tableState.state,
       showSkeletons: loading && !data,
       showProgressBars: loading && !!data,
       showAlertBanner: !!error,
