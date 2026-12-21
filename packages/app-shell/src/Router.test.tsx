@@ -7,7 +7,7 @@ import {
 } from "./Router";
 import { Layout } from "./Layout";
 import React from "react";
-import { TabbedPanel } from "./TabbedRoute";
+import { SavedTabRedirect, TabbedPanel } from "./TabbedRoute";
 import { AuthGuard } from "./AuthGuard";
 
 describe("createRouter", () => {
@@ -132,6 +132,61 @@ describe("createRouter", () => {
         replace: true,
       });
     });
+  });
+
+  it("saves tabs only for sections with persistTab", () => {
+    const persistRouter = createRouter({
+      title: "test",
+      navigation: [
+        {
+          sections: [
+            {
+              name: "Experiment",
+              path: "experiment",
+              icon: <div />,
+              persistTab: true,
+              pages: [
+                { name: "Alpha", element: <div /> },
+                { name: "Beta", element: <div /> },
+              ],
+            },
+            {
+              name: "Settings",
+              path: "settings",
+              icon: <div />,
+              pages: [{ name: "General", element: <div /> }],
+            },
+          ],
+        },
+      ],
+    });
+    const [persisted, plain] = persistRouter.routes[0].children!.filter(
+      (child) => !child.index,
+    );
+
+    const persistedPanel = getReactElement(persisted.element);
+    expect(persistedPanel.type).toBe(TabbedPanel);
+    expect(persistedPanel.props).toMatchObject({
+      storageKey: "atlas:saved-tab:experiment",
+    });
+    const persistedIndex = getReactElement(
+      persisted.children!.find((child) => child.index)!.element,
+    );
+    expect(persistedIndex.type).toBe(SavedTabRedirect);
+    expect(persistedIndex.props).toEqual({
+      tabs: [
+        { label: "Alpha", path: "alpha" },
+        { label: "Beta", path: "beta" },
+      ],
+      storageKey: "atlas:saved-tab:experiment",
+    });
+
+    const plainPanel = getReactElement(plain.element);
+    expect(plainPanel.props).toMatchObject({ storageKey: undefined });
+    const plainIndex = getReactElement(
+      plain.children!.find((child) => child.index)!.element,
+    );
+    expect(plainIndex.type).toBe(Navigate);
   });
 
   it("derives paths from route names if not explicitly given", () => {
