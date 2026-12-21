@@ -87,6 +87,39 @@ describe("usePersistentTableState", () => {
     expect(result.current.state.columnVisibility).toEqual({ name: false });
   });
 
+  it("uses the given defaults until changed", () => {
+    const defaults = { columnVisibility: { notes: false }, pageSize: 25 };
+    const { result } = renderHook(() =>
+      usePersistentTableState("table", defaults),
+    );
+    expect(result.current.state.columnVisibility).toEqual({ notes: false });
+    expect(result.current.state.pagination).toEqual({
+      pageIndex: 0,
+      pageSize: 25,
+    });
+
+    act(() => result.current.handlers.onColumnVisibilityChange({}));
+    expect(result.current.state.columnVisibility).toEqual({});
+  });
+
+  it("leaves column order to MRT until the user changes it, then keeps it", () => {
+    const first = renderHook(() => usePersistentTableState("table"));
+    expect(first.result.current.state).not.toHaveProperty("columnOrder");
+
+    act(() => first.result.current.handlers.onColumnOrderChange(["b", "a"]));
+    expect(first.result.current.state.columnOrder).toEqual(["b", "a"]);
+    first.unmount();
+
+    const second = renderHook(() => usePersistentTableState("table"));
+    expect(second.result.current.state.columnOrder).toEqual(["b", "a"]);
+    act(() =>
+      second.result.current.handlers.onColumnOrderChange((old) =>
+        [...old].reverse(),
+      ),
+    );
+    expect(second.result.current.state.columnOrder).toEqual(["a", "b"]);
+  });
+
   it("keeps state for different keys separate", () => {
     const a = renderHook(() => usePersistentTableState("a"));
     act(() =>

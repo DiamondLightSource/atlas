@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type {
   MRT_ColumnFiltersState,
+  MRT_ColumnOrderState,
   MRT_ColumnSizingState,
   MRT_ExpandedState,
   MRT_PaginationState,
@@ -11,16 +12,23 @@ import { useSessionStorageState } from "./useSessionStorageState";
 
 /**
  * User-adjustable Material React Table state (filters, sorting, column
- * visibility/sizes, page size, expanded rows), kept in session storage under
- * `key` so a table looks the same when the user navigates away and back.
+ * visibility/sizes/order, page size, expanded rows), kept in session storage
+ * under `key` so a table looks the same when the user navigates away and back.
  *
  * The page number isn't kept: the data may have changed since, so the table
  * always opens on the first page.
  *
  * Merge `state` into the table's `state` and spread `handlers` into its
- * options. Defaults match MRT's own.
+ * options. Defaults match MRT's own unless given in `defaults`, which replaces
+ * `initialState` for these (controlled state overrides `initialState`).
  */
-export function usePersistentTableState(key: string) {
+export function usePersistentTableState(
+  key: string,
+  defaults: {
+    columnVisibility?: MRT_VisibilityState;
+    pageSize?: number;
+  } = {},
+) {
   const prefix = `atlas:table:${key}`;
   const [columnFilters, setColumnFilters] =
     useSessionStorageState<MRT_ColumnFiltersState>(
@@ -37,13 +45,26 @@ export function usePersistentTableState(key: string) {
   const [columnVisibility, setColumnVisibility] =
     useSessionStorageState<MRT_VisibilityState>(
       `${prefix}:columnVisibility`,
-      {},
+      defaults.columnVisibility ?? {},
     );
   const [columnSizing, setColumnSizing] =
     useSessionStorageState<MRT_ColumnSizingState>(`${prefix}:columnSizing`, {});
+  // Only controlled once changed: until then MRT works out the default order,
+  // which includes its own display columns
+  const [columnOrder, setColumnOrder] = useSessionStorageState<
+    MRT_ColumnOrderState | undefined
+  >(`${prefix}:columnOrder`, undefined);
+  const onColumnOrderChange = (
+    update:
+      | MRT_ColumnOrderState
+      | ((old: MRT_ColumnOrderState) => MRT_ColumnOrderState),
+  ) =>
+    setColumnOrder((old) =>
+      typeof update === "function" ? update(old ?? []) : update,
+    );
   const [pageSize, setPageSize] = useSessionStorageState<number>(
     `${prefix}:pageSize`,
-    10,
+    defaults.pageSize ?? 10,
   );
   // Tagged with the key so a reused table for another key starts on page one
   const [page, setPage] = useState({ key, pageIndex: 0 });
@@ -75,6 +96,7 @@ export function usePersistentTableState(key: string) {
       sorting,
       columnVisibility,
       columnSizing,
+      ...(columnOrder && { columnOrder }),
       pagination,
       expanded,
       showColumnFilters,
@@ -90,6 +112,7 @@ export function usePersistentTableState(key: string) {
       onSortingChange: setSorting,
       onColumnVisibilityChange: setColumnVisibility,
       onColumnSizingChange: setColumnSizing,
+      onColumnOrderChange,
       onPaginationChange: setPagination,
       onExpandedChange: setExpanded,
       onShowColumnFiltersChange: setShowColumnFilters,

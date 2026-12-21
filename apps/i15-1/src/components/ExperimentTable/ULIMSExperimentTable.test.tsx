@@ -1,4 +1,11 @@
-import { render, screen, fireEvent, waitFor } from "@atlas/vitest-conf";
+import {
+  render,
+  screen,
+  fireEvent,
+  waitFor,
+  userEvent,
+  within,
+} from "@atlas/vitest-conf";
 import { describe, it, expect, vi, afterEach, type Mock } from "vitest";
 import { ExperimentList } from "./ULIMSExperimentsTable";
 import * as apollo from "@apollo/client/react";
@@ -38,6 +45,8 @@ afterEach(() => {
 });
 
 beforeEach(() => {
+  // The table saves its setup in session storage
+  sessionStorage.clear();
   mockedUseSubmitTask.mockReturnValue({
     mutateAsync: vi.fn().mockResolvedValue(undefined),
     isPending: false,
@@ -623,5 +632,118 @@ describe("ExperimentList", () => {
         variables: { proposal: 55555, session: 1, first: 50 },
       }),
     );
+  });
+});
+
+describe("ExperimentList saved table state", () => {
+  // Each test sets up the table, unmounts it as if navigating to another
+  // view, then mounts it again
+  beforeEach(() => {
+    mockedUseQuery.mockReturnValue({
+      data: mockExperiments,
+      loading: false,
+      error: undefined,
+    } as unknown as ReturnType<typeof apollo.useQuery>);
+  });
+
+  // Filter matches are highlighted, which splits up the cell text
+  const shownExperiments = () =>
+    screen
+      .getAllByRole("row")
+      .map((row) => row.textContent?.match(/Exp \d/)?.[0])
+      .filter(Boolean);
+
+  const header = (name: string) =>
+    screen.queryByRole("columnheader", { name: new RegExp(`^${name}`) });
+
+  it("hides the less used columns and shows 25 rows per page by default", () => {
+    renderComponent();
+    expect(header("Capillary")).not.toBeInTheDocument();
+    expect(header("Frames")).not.toBeInTheDocument();
+    expect(header("Ramp Rate")).not.toBeInTheDocument();
+    expect(header("Settle Time")).not.toBeInTheDocument();
+    expect(header("Experiment Name")).toBeInTheDocument();
+    expect(
+      screen.getByRole("combobox", { name: /Rows per page/ }),
+    ).toHaveTextContent("25");
+  });
+
+  it("keeps column filters", async () => {
+    const user = userEvent.setup();
+    const { unmount } = renderComponent();
+    await user.click(
+      within(header("Experiment Name")!).getByRole("button", {
+        name: "Column Actions",
+      }),
+    );
+    await user.click(
+      screen.getByRole("menuitem", { name: "Filter by Experiment Name" }),
+    );
+    await user.type(
+      screen.getByPlaceholderText("Filter by Experiment Name"),
+      "Exp 2",
+    );
+    await waitFor(() => expect(shownExperiments()).toEqual(["Exp 2"]));
+    unmount();
+
+    renderComponent();
+    expect(
+      screen.getByPlaceholderText("Filter by Experiment Name"),
+    ).toHaveValue("Exp 2");
+    expect(shownExperiments()).toEqual(["Exp 2"]);
+  });
+
+  it("keeps columns the user has shown or hidden", async () => {
+    const user = userEvent.setup();
+    const { unmount } = renderComponent();
+    await user.click(screen.getByRole("button", { name: "Show/Hide columns" }));
+    await user.click(screen.getByRole("button", { name: "Show all" }));
+    fireEvent.keyDown(screen.getByRole("menu"), { key: "Escape" });
+    await waitFor(() =>
+      expect(screen.queryByRole("menu")).not.toBeInTheDocument(),
+    );
+    await user.click(
+      within(header("Composition")!).getByRole("button", {
+        name: "Column Actions",
+      }),
+    );
+    await user.click(
+      screen.getByRole("menuitem", { name: "Hide Composition column" }),
+    );
+    expect(header("Capillary")).toBeInTheDocument();
+    expect(header("Composition")).not.toBeInTheDocument();
+    unmount();
+
+    renderComponent();
+    expect(header("Capillary")).toBeInTheDocument();
+    expect(header("Frames")).toBeInTheDocument();
+    expect(header("Composition")).not.toBeInTheDocument();
+  });
+
+  it("keeps the rows per page", async () => {
+    const user = userEvent.setup();
+    const { unmount } = renderComponent();
+    await user.click(screen.getByRole("combobox", { name: /Rows per page/ }));
+    await user.click(screen.getByRole("option", { name: "50" }));
+    unmount();
+
+    renderComponent();
+    expect(
+      screen.getByRole("combobox", { name: /Rows per page/ }),
+    ).toHaveTextContent("50");
+  });
+
+  it("does not keep selected rows", () => {
+    const { unmount } = renderComponent();
+    fireEvent.click(screen.getAllByRole("checkbox")[0]);
+    expect(
+      screen.getByRole("button", { name: /add selected 1 to queue/i }),
+    ).toBeInTheDocument();
+    unmount();
+
+    renderComponent();
+    expect(
+      screen.getByRole("button", { name: /add all to queue/i }),
+    ).toBeInTheDocument();
   });
 });
