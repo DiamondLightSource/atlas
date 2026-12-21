@@ -22,6 +22,7 @@ import { JsonView } from "../components/JsonView";
 import { diamondFillParentTableProps } from "../components/diamondTableProps";
 import { useRowReorder } from "../components/rowReorder/useRowReorder";
 import { QueueEstimatedRuntime } from "../queue/QueueEstimatedRuntime";
+import { usePersistentTableState } from "../hooks/usePersistentTableState";
 
 interface QueueViewProps {
   displayMode?: "future" | "historic" | "all";
@@ -142,11 +143,17 @@ export function QueueView({
       newPosition: calculateNewPosition(task.position, fromIndex, toIndex),
     });
   };
+  // Kept per tab so filters, sorting etc. survive switching views
+  const tableState = usePersistentTableState(
+    `${instrument}:queue:${displayMode}`,
+  );
   const reorder = useRowReorder<QueueTableData>({
     label: "Reorder queue",
     onReorder: moveRow,
     // Only queued tasks can be moved
     isMovable: (row) => row.original.status === "Queued",
+    columnVisibility: tableState.columnVisibility,
+    onColumnVisibilityChange: tableState.setColumnVisibility,
   });
 
   const table = useMaterialReactTable({
@@ -155,7 +162,9 @@ export function QueueView({
     enableColumnResizing: true,
     layoutMode: "grid",
     getRowId: (row) => row.id,
+    ...tableState.handlers,
     state: {
+      ...tableState.state,
       showSkeletons: isLoading,
       showProgressBars: isFetching && !isLoading,
       showAlertBanner: !!error,
