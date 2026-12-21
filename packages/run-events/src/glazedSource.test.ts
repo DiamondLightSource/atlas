@@ -72,6 +72,10 @@ describe("sessionPath", () => {
   it("puts a session under its proposal, under the instrument", () => {
     expect(sessionPath("i08-1", "cm12345-3")).toBe("i08-1/cm12345/cm12345-3");
   });
+
+  it("names the instrument in lower case, as Tiled does", () => {
+    expect(sessionPath("I08-1", "cm12345-3")).toBe("i08-1/cm12345/cm12345-3");
+  });
 });
 
 describe("createGlazedRunEventSource against a mock Glazed", () => {

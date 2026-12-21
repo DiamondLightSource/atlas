@@ -37,7 +37,8 @@ export function sessionPath(
 ): string {
   // a session cm12345-1 belongs to proposal cm12345
   const proposal = instrumentSession.replace(/-\d+$/, "");
-  return `${instrument}/${proposal}/${instrumentSession}`;
+  // Tiled names instruments in lower case, unlike the supergraph (e.g. I08-1)
+  return `${instrument.toLowerCase()}/${proposal}/${instrumentSession}`;
 }
 
 function isRunMetadata(metadata: unknown): metadata is TiledRunMetadata {

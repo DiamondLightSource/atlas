@@ -4,9 +4,9 @@ The runs (scans) of an instrument session as they start and end, from Glazed's
 subscription to the session's container in Tiled. That's all: it doesn't list a
 session's past runs, nor fetch or follow any run's data.
 
-- Runs are the children of the session container, `{instrument}/{proposal}/{session}`
-  (see `sessionPath`). A run is a child created with a start document; it's
-  `finished` or `failed` once a stop document is added to its metadata.
+- Runs are the children of the session container, `{instrument}/{proposal}/{session}`,
+  the instrument in lower case (see `sessionPath`). A run is a child created with a start document;
+  it's `finished` or `failed` once a stop document is added to its metadata.
 - The subscription replays every event Tiled's streaming cache still holds, so
   runs that started before the page opened are seen too.
 - If the stream drops, it resubscribes (with backoff) from the sequence after the
@@ -16,11 +16,14 @@ session's past runs, nor fetch or follow any run's data.
 ## Use
 
 ```tsx
+import { InstrumentSessionProvider } from "@atlas/instrument-session";
 import { RunEventsProvider, useLatestRun } from "@atlas/run-events";
 
-<RunEventsProvider instrument="i08-1" instrumentSession={instrumentSession}>
-  <App />
-</RunEventsProvider>;
+<InstrumentSessionProvider instrument="I08-1">
+  <RunEventsProvider>
+    <App />
+  </RunEventsProvider>
+</InstrumentSessionProvider>;
 
 function Status() {
   const run = useLatestRun(); // { id, state, metadata: { start, stop } } or null
@@ -33,8 +36,9 @@ function Status() {
 - `useRunEventsConnectionStatus()`: `idle`, `connecting`, `open` or `error` (resubscribing)
 
 The provider connects once a hook first uses it, to `/api/glazed/subscribe` by
-default (`url` to change it), and starts afresh when the session changes. With no
-session (`null`) the hooks report nothing.
+default (`url` to change it). It follows the session chosen in the enclosing
+`InstrumentSessionProvider` (which it must be inside), and starts afresh when that
+changes. Until a session is chosen the hooks report nothing.
 
 ## Mocking
 

@@ -12,7 +12,10 @@
     "coverage": "vitest run --coverage"
   },
   "dependencies": {
-    "graphql-ws": "^6.0.8"
+    "@atlas/instrument-session": "workspace:*",
+    "graphql-ws": "^6.0.8",
+    "react-relay": "catalog:",
+    "relay-runtime": "catalog:"
   },
   "devDependencies": {
     "@atlas/vitest-conf": "workspace:*",

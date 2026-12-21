@@ -1,4 +1,5 @@
 import { act, renderHook, waitFor } from "@atlas/vitest-conf";
+import { InstrumentSessionProvider } from "@atlas/instrument-session";
 import { setupServer } from "msw/node";
 import React from "react";
 import {
@@ -102,22 +103,23 @@ describe("RunEventsProvider", () => {
   beforeAll(() => server.listen({ onUnhandledFrame: "error" }));
   afterAll(() => server.close());
 
-  function renderWith(instrumentSession: string | null) {
+  /** Renders under a session provider offering the given sessions */
+  function renderWith(sessions: string[]) {
     return renderHook(() => useLatestRun(), {
       wrapper: ({ children }) => (
-        <RunEventsProvider
-          instrument="i08-1"
-          instrumentSession={instrumentSession}
-          url="http://localhost/api/glazed/subscribe"
-        >
-          {children}
-        </RunEventsProvider>
+        <InstrumentSessionProvider instrument="I08-1" sessions={sessions}>
+          <RunEventsProvider url="http://localhost/api/glazed/subscribe">
+            {children}
+          </RunEventsProvider>
+        </InstrumentSessionProvider>
       ),
     });
   }
 
+  beforeEach(() => localStorage.clear());
+
   it("follows the runs of the session", async () => {
-    const { result, unmount } = renderWith("cm12345-1");
+    const { result, unmount } = renderWith(["cm12345-1"]);
     await waitFor(() => expect(glazed.subscriberCount()).toBe(1));
     expect(glazed.subscribed()[0].node).toBe("i08-1/cm12345/cm12345-1");
 
@@ -129,8 +131,19 @@ describe("RunEventsProvider", () => {
 
   it("connects to nothing without a session", () => {
     const before = glazed.subscribed().length;
-    const { result } = renderWith(null);
+    const { result } = renderWith([]);
     expect(result.current).toBeNull();
     expect(glazed.subscribed().length).toBe(before);
+  });
+
+  it("needs an instrument session provider", () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    expect(() =>
+      renderHook(() => useLatestRun(), {
+        wrapper: ({ children }) => (
+          <RunEventsProvider>{children}</RunEventsProvider>
+        ),
+      }),
+    ).toThrow(/within InstrumentSessionProvider/);
   });
 });

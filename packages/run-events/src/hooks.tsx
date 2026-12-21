@@ -4,6 +4,7 @@ import React, {
   useMemo,
   useSyncExternalStore,
 } from "react";
+import { useInstrumentSession } from "@atlas/instrument-session";
 import { createGlazedRunEventSource, sessionPath } from "./glazedSource";
 import {
   createRunStore,
@@ -26,22 +27,19 @@ const noSession: RunStore = {
 };
 
 /**
- * Follows the runs of the given instrument session, for the hooks below. A
- * change of session starts afresh.
+ * Follows the runs of the current instrument session, for the hooks below.
+ * Must be inside an InstrumentSessionProvider; a change of session starts
+ * afresh.
  */
 export function RunEventsProvider({
-  instrument,
-  instrumentSession,
   url,
   children,
 }: {
-  instrument: string;
-  /** e.g. cm12345-1; null until one is chosen */
-  instrumentSession: string | null;
   /** Glazed's subscription endpoint (default /api/glazed/subscribe) */
   url?: string;
   children: React.ReactNode;
 }) {
+  const { instrument, instrumentSession } = useInstrumentSession();
   // the store connects only once something subscribes to it, so creating one
   // that is thrown away (as in StrictMode) costs nothing
   const store = useMemo(

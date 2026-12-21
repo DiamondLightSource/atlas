@@ -125,13 +125,14 @@ function SessionSelection({
 
   const value = useMemo(
     () => ({
+      instrument,
       instrumentSession: resolveSession(stored, sessions),
       setInstrumentSession,
       instrumentSessionList: sessions,
       loading,
       error,
     }),
-    [stored, sessions, setInstrumentSession, loading, error],
+    [instrument, stored, sessions, setInstrumentSession, loading, error],
   );
 
   return (
