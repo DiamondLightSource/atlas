@@ -1,5 +1,5 @@
 import { render, screen, userEvent } from "@atlas/vitest-conf";
-import { CommandPrompt } from "./CommandPrompt";
+import { CommandPrompt, type CommandPromptState } from "./CommandPrompt";
 import {
   DiamondDSTheme,
   ThemeProvider,
@@ -26,6 +26,12 @@ vi.mock("./usePythonCompletion", () => ({
 }));
 
 describe("CommandPrompt", () => {
+  beforeEach(() => {
+    mockState.completion = null;
+    mockComplete.mockReset();
+    mockDismiss.mockReset();
+  });
+
   describe("rendering and initial state", () => {
     const renderPrompt = () => {
       render(
@@ -107,50 +113,44 @@ describe("CommandPrompt", () => {
       expect(interruptButton).toBeDisabled();
     });
   });
-  describe("command submission/interruption", () => {
+  const renderInteractivePrompt = (status?: CommandPromptState) => {
     const onSubmit = vi.fn();
     const interrupt = vi.fn();
     const user = userEvent.setup();
-    const renderCommandPrompt = () => {
-      return render(
-        <CommandPrompt
-          placeholder=""
-          onSubmit={onSubmit}
-          interrupt={interrupt}
-          kernel={null}
-        />,
-      );
-    };
+    render(
+      <CommandPrompt
+        placeholder=""
+        onSubmit={onSubmit}
+        interrupt={interrupt}
+        status={status}
+        kernel={null}
+      />,
+    );
+    const prompt = screen.getByRole("textbox", { name: /python command/i });
+    return { prompt, user, onSubmit, interrupt };
+  };
+
+  describe("command submission/interruption", () => {
     it("submits input contents on submit button", async () => {
-      renderCommandPrompt();
-      const input = screen.getByRole("textbox", { name: /python command/i });
+      const { prompt, user, onSubmit } = renderInteractivePrompt();
       const submit = screen.getByRole("button", { name: /run command/i });
-      await user.type(input, "print('hi')");
+      await user.type(prompt, "print('hi')");
       await user.click(submit);
 
       expect(onSubmit).toHaveBeenCalledExactlyOnceWith("print('hi')");
-      expect(input).toHaveValue("");
+      expect(prompt).toHaveValue("");
     });
 
     it("submits input contents on Enter", async () => {
-      renderCommandPrompt();
-      const input = screen.getByRole("textbox", { name: /python command/i });
-      await user.type(input, "print('hi')");
+      const { prompt, user, onSubmit } = renderInteractivePrompt();
+      await user.type(prompt, "print('hi')");
       await user.keyboard("{Enter}");
 
       expect(onSubmit).toHaveBeenCalledExactlyOnceWith("print('hi')");
-      expect(input).toHaveValue("");
+      expect(prompt).toHaveValue("");
     });
     it("invokes interrupt function with the interrupt button", async () => {
-      render(
-        <CommandPrompt
-          placeholder=""
-          onSubmit={onSubmit}
-          interrupt={interrupt}
-          status="evaluating"
-          kernel={null}
-        />,
-      );
+      const { user, interrupt } = renderInteractivePrompt("evaluating");
       const interruptButton = screen.getByRole("button", {
         name: /interrupt/i,
       });
@@ -160,41 +160,26 @@ describe("CommandPrompt", () => {
     });
   });
   describe("keyboard behaviour", () => {
-    const onSubmit = vi.fn();
-    const user = userEvent.setup();
-
-    beforeEach(() => {
-      render(
-        <CommandPrompt
-          placeholder=""
-          onSubmit={onSubmit}
-          interrupt={vi.fn()}
-          kernel={null}
-        />,
-      );
-    });
-    const getPrompt = () =>
-      screen.getByRole("textbox", { name: /python command/i });
     it("adds whitespace on Tab key", async () => {
-      const prompt = getPrompt();
+      const { prompt, user, onSubmit } = renderInteractivePrompt();
       await user.click(prompt);
       await user.keyboard("{Tab}");
       // it has not shifted focus...
       expect(prompt).toHaveFocus();
       await user.keyboard("{Enter}");
       // ...just added whitespace to the prompt
-      expect(onSubmit).toHaveBeenCalledWith("    ");
+      expect(onSubmit).toHaveBeenCalledExactlyOnceWith("    ");
     });
     it("shifts focus on Escape", async () => {
       // For a11y, escape acts as an escape hatch
-      const prompt = getPrompt();
+      const { prompt, user } = renderInteractivePrompt();
       await user.click(prompt);
       await user.keyboard("{Escape}");
       expect(prompt).not.toHaveFocus();
     });
 
     it("scrolls through command history on up/down arrows", async () => {
-      const prompt = getPrompt();
+      const { prompt, user } = renderInteractivePrompt();
       await user.type(prompt, "cmd 1");
       await user.keyboard("{Enter}");
       await user.type(prompt, "cmd 2");
@@ -208,7 +193,7 @@ describe("CommandPrompt", () => {
       expect(prompt).toHaveValue("cmd 2");
     });
     it("prompts autocomplete on Ctrl+space", async () => {
-      const prompt = getPrompt();
+      const { prompt, user } = renderInteractivePrompt();
       const command = "partial_";
       await user.type(prompt, command);
       await user.keyboard("{Control>}{ }{/Control}");
@@ -218,7 +203,6 @@ describe("CommandPrompt", () => {
   describe("autocomplete integration", () => {
     // in these tests, the autocomplete menu is always open because matches exist
     beforeEach(() => {
-      vi.clearAllMocks();
       mockState.completion = {
         matches: ["print", "printf", "property"],
         cursorStart: 0,
